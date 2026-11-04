@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中学数学　合同の証明 GAMBA｜江原予備校</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1f2933;--sub:#52606d;--line:#d9dee4;--bg:#f3f5f8;--card:#fff;
+  --pri:#0b6e7a;--pri2:#e3f4f6;--c0:#e03131;--c1:#1c7ed6;--c2:#2f9e44;--c3:#d6336c;
+  --ok:#2b8a3e;--ng:#e03131;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"BIZ UDGothic","BIZ UDPGothic","Hiragino Sans","Meiryo",sans-serif;
+  font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%}
+header.top{background:linear-gradient(135deg,#0b4f6c,#0b6e7a);color:#fff;padding:14px 18px 10px}
+header.top h1{margin:0;font-size:21px;letter-spacing:.04em}
+header.top p{margin:2px 0 0;font-size:13px;opacity:.9}
+nav.chs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);
+  display:flex;gap:6px;overflow-x:auto;padding:8px 10px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+nav.chs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  font:inherit;font-size:14px;padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+nav.chs button:hover{background:var(--pri2)}
+nav.chs button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+nav.chs .cnt{font-size:11px;opacity:.85;margin-left:4px}
+main{max-width:1040px;margin:0 auto;padding:16px 12px 60px}
+.card{background:var(--card);border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.08);
+  padding:16px 18px;margin:0 0 18px}
+h2.ch{font-size:22px;margin:6px 0 10px;border-left:7px solid var(--pri);padding-left:10px}
+h3.sec{font-size:17px;margin:26px 0 10px;color:#0b4f6c;border-bottom:2px solid var(--pri2);padding-bottom:3px}
+.lead p{margin:.5em 0}
+.point{background:#fffbe6;border:1px solid #f0d98a;border-radius:10px;padding:10px 14px;margin:10px 0}
+.point b.t{display:block;color:#946200;margin-bottom:2px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+.steps li{counter-increment:s;position:relative;padding:6px 8px 6px 42px;margin:4px 0;background:#f7fbfc;border-radius:8px}
+.steps li:before{content:counter(s);position:absolute;left:10px;top:6px;width:24px;height:24px;border-radius:50%;
+  background:var(--pri);color:#fff;text-align:center;line-height:24px;font-size:14px}
+table.cond{border-collapse:collapse;width:100%;margin:8px 0}
+table.cond td,table.cond th{border:1px solid var(--line);padding:6px 10px;vertical-align:middle}
+table.cond th{background:#eef6f7}
+.mini{display:flex;gap:6px;align-items:center;justify-content:center}
+.mini svg{width:200px;height:auto}
+.c0{color:var(--c0)}.c1{color:var(--c1)}.c2{color:var(--c2)}.c3{color:var(--c3)}
+b.c0,b.c1,b.c2,b.c3{font-weight:700}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin:4px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:3px}
+
+/* problem card */
+.prob{padding:14px 16px}
+.prob>header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.tag{font-size:13px;color:#fff;padding:2px 10px;border-radius:6px}
+.tag.ex{background:#0b6e7a}.tag.pr{background:#5f3dc4}.tag.ts{background:#c92a2a}
+.prob .done{margin-left:auto;font-size:13px;color:var(--ok);font-weight:700}
+.stem{margin:2px 0 10px;font-size:16px}
+.cols{display:grid;grid-template-columns:minmax(230px,330px) 1fr;gap:14px;align-items:start}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.figbox{background:#fafbfc;border:1px solid var(--line);border-radius:10px;padding:6px;text-align:center;position:sticky;top:56px}
+@media(max-width:760px){.figbox{position:static}}
+svg.fig{width:100%;height:auto;max-height:330px;display:block;margin:auto;font-family:inherit}
+svg.fig text{font-family:"BIZ UDGothic","BIZ UDPGothic",sans-serif;paint-order:stroke;stroke:#fff;stroke-width:3.2px;stroke-linejoin:round}
+.pulse{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+.hintbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.hintbar button{font:inherit;font-size:14px;border-radius:8px;border:2px solid;padding:4px 12px;cursor:pointer;background:#fff}
+.hintbar button.h0{border-color:var(--c0);color:var(--c0)}
+.hintbar button.h1{border-color:var(--c1);color:var(--c1)}
+.hintbar button.h2{border-color:var(--c2);color:var(--c2)}
+.hintbar button.h3{border-color:var(--c3);color:var(--c3)}
+.hintbar button.on{color:#fff}
+.hintbar button.h0.on{background:var(--c0)}.hintbar button.h1.on{background:var(--c1)}
+.hintbar button.h2.on{background:var(--c2)}.hintbar button.h3.on{background:var(--c3)}
+.hintbar button:disabled{opacity:.4;cursor:not-allowed}
+.hintbar button.plain{border-color:#aaa;color:#555}
+.hinttext{display:none;background:#fff9db;border:1px solid #f1dc84;border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:15px}
+.hinttext.show{display:block}
+.hinttext .ht{font-weight:700;margin-bottom:2px}
+.proof{background:#fbfcfd;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:16px}
+.proof .pl{padding:1px 8px;border-radius:6px;border-left:5px solid transparent;margin:1px 0;transition:background .2s}
+.proof .pl.hl{background:#fff3bf;border-left-color:#f08c00}
+.proof .pl.hl0{background:#ffe3e3;border-left-color:var(--c0)}
+.proof .pl.hl1{background:#d0ebff;border-left-color:var(--c1)}
+.proof .pl.hl2{background:#d3f9d8;border-left-color:var(--c2)}
+.proof .pl.hl3{background:#ffdeeb;border-left-color:var(--c3)}
+.proof .ind{padding-left:1.2em}
+.proof .lab{font-weight:700;color:#0b4f6c}
+select.bl{font:inherit;font-size:15px;border:2px solid #7aa7d9;border-radius:6px;background:#fff;padding:1px 2px;margin:1px 2px;max-width:100%;color:#1f2933}
+select.bl.ok{border-color:var(--ok);background:#ebfbee}
+select.bl.ng{border-color:var(--ng);background:#fff0f0}
+select.bl.shown{border-color:#f08c00;background:#fff4e0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.acts button,.btn{font:inherit;font-size:15px;border-radius:8px;border:none;padding:6px 14px;cursor:pointer;color:#fff;background:var(--pri)}
+.acts button.sub,.btn.sub{background:#fff;color:var(--pri);border:2px solid var(--pri)}
+.acts button.gray{background:#fff;color:#555;border:1px solid #aaa}
+.result{font-weight:700;min-height:1.4em}
+.result.ok{color:var(--ok)}.result.ng{color:var(--ng)}
+.quiz{padding:14px 16px}
+.quiz .trigrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.quiz .trigrid>div{border:1px solid var(--line);border-radius:8px;background:#fcfcfd;text-align:center;padding:2px}
+.quiz .trigrid svg{width:100%;height:auto;max-height:150px}
+.quiz .row{padding:4px 0;border-bottom:1px dashed var(--line)}
+@media(max-width:560px){.quiz .trigrid{grid-template-columns:repeat(2,1fr)}}
+.testbar{position:sticky;top:50px;z-index:15;background:#fff3f3;border:2px solid #f2b8b8;border-radius:10px;padding:6px 12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.testbar .tm{font-size:22px;font-weight:700;color:#c92a2a;font-variant-numeric:tabular-nums}
+.score{font-size:20px;font-weight:700;color:#0b4f6c;background:#e3f4f6;border-radius:10px;padding:10px 14px;margin:8px 0}
+footer{text-align:center;color:var(--sub);font-size:12px;padding:20px 10px 40px}
+@media print{nav.chs,.hintbar,.acts,header.top{display:none}.card{box-shadow:none;break-inside:avoid}}
+
+</style>
+</head>
+<body>
+<header class="top"><h1>中学数学　合同の証明 GAMBA</h1><p>江原予備校　ヒントを押すと、図に色がついて「目をつけるところ」がわかります</p></header>
+<nav class="chs" id="nav" aria-label="章"></nav>
+<main id="main"></main>
+<footer>© 江原予備校　GAMBAシステム　／　正解した問題は、この端末のブラウザに記録されます。</footer>
+<script>
+'use strict';
+/* =========================================================
+   合同の証明 GAMBA  ―  図形・ヒント・穴埋め証明エンジン
+   ========================================================= */
+const NUM=['①','②','③','④','⑤'];
+const CN=['赤','青','緑','ピンク'];
+const CCOL=['#e03131','#1c7ed6','#2f9e44','#d6336c'];
+const R2D=180/Math.PI, D2R=Math.PI/180;
+
+/* ---------- 乱数（問題ごとに固定） ---------- */
+let _s=1;
+const rnd=()=>{_s=(Math.imul(_s,1664525)+1013904223)>>>0;return _s/4294967296;};
+const seed=str=>{let h=2166136261>>>0;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}_s=h||1;};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const LS={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+
+/* ---------- 幾何ヘルパー（y は下向き） ---------- */
+const lerp=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
+const mid=(p,q)=>lerp(p,q,.5);
+const dist=(p,q)=>Math.hypot(q[0]-p[0],q[1]-p[1]);
+const vec=(p,q)=>[q[0]-p[0],q[1]-p[1]];
+const unit=v=>{const l=Math.hypot(v[0],v[1])||1;return [v[0]/l,v[1]/l];};
+const polar=(o,r,deg)=>[o[0]+r*Math.cos(deg*D2R),o[1]-r*Math.sin(deg*D2R)];   // 数学の向き（上が正）
+const inter=(a,b,c,d)=>{
+  const den=(a[0]-b[0])*(c[1]-d[1])-(a[1]-b[1])*(c[0]-d[0]);
+  const x1=a[0]*b[1]-a[1]*b[0], x2=c[0]*d[1]-c[1]*d[0];
+  return [(x1*(c[0]-d[0])-(a[0]-b[0])*x2)/den,(x1*(c[1]-d[1])-(a[1]-b[1])*x2)/den];
+};
+const foot=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy);return [a[0]+dx*t,a[1]+dy*t];};
+const refl=(p,a,b)=>{const f=foot(p,a,b);return [2*f[0]-p[0],2*f[1]-p[1]];};
+const eqApex=(p,q,ref,out=true)=>{
+  const m=mid(p,q),dx=q[0]-p[0],dy=q[1]-p[1],h=Math.sqrt(3)/2;
+  const c1=[m[0]-dy*h,m[1]+dx*h],c2=[m[0]+dy*h,m[1]-dx*h];
+  const far=dist(c1,ref)>dist(c2,ref)?c1:c2, near=far===c1?c2:c1;
+  return out?far:near;
+};
+const pt=(L,xy)=>{const o={};L.split('').forEach((c,i)=>{if(xy[i])o[c]=xy[i];});return o;};
+
+/* ---------- 名前の正規化 ---------- */
+const nSide=s=>s.split('').sort().join('');
+function nk(s){
+  s=String(s).trim();
+  if(s[0]==='∠'){const t=s.slice(1);return '∠'+t[1]+[t[0],t[2]].sort().join('');}
+  if(/^[A-Za-z]{2}$/.test(s))return nSide(s);
+  return s;
+}
+
+/* ---------- 図の生成 ---------- */
+function mkFig(sp){
+  const names=Object.keys(sp.pts);
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  names.forEach(n=>{const [x,y]=sp.pts[n];x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);});
+  const bw=Math.max(x1-x0,1),bh=Math.max(y1-y0,1);
+  const k=Math.min(236/bw,176/bh,1.7), pad=38;
+  const p={};names.forEach(n=>{p[n]=[(sp.pts[n][0]-x0)*k+pad,(sp.pts[n][1]-y0)*k+pad];});
+  const f={p,k,W:Math.round(bw*k+2*pad),H:Math.round(bh*k+2*pad),sp};
+  const pairs=s=>(s||'').split(/\s+/).filter(Boolean).map(t=>[t[0],t[1]]);
+  f.segs=pairs(sp.segs);f.dash=pairs(sp.dash);
+  f.par=sp.par||[];f.lines=sp.lines||[];f.tx=sp.tx||[];f.nolab=(sp.nolab||'').split('');f.lab=sp.lab||{};
+  f.len=n=>dist(p[n[0]],p[n[1]]);
+  f.ang=n=>{const a=vec(p[n[1]],p[n[0]]),b=vec(p[n[1]],p[n[2]]);
+    const c=(a[0]*b[0]+a[1]*b[1])/(Math.hypot(...a)*Math.hypot(...b));return Math.acos(Math.max(-1,Math.min(1,c)))*R2D;};
+  f.nb={};
+  [...f.segs,...f.dash].forEach(([a,b])=>{(f.nb[a]=f.nb[a]||new Set()).add(b);(f.nb[b]=f.nb[b]||new Set()).add(a);});
+  const cx=names.reduce((s,n)=>s+p[n][0],0)/names.length, cy=names.reduce((s,n)=>s+p[n][1],0)/names.length;
+  f.c=[cx,cy];
+  return f;
+}
+
+/* ---------- 描画部品 ---------- */
+const P2=(a)=>`${a[0].toFixed(1)},${a[1].toFixed(1)}`;
+function segLine(f,a,b,col,w,op,extra=''){
+  const A=f.p[a],B=f.p[b];
+  return `<line x1="${A[0].toFixed(1)}" y1="${A[1].toFixed(1)}" x2="${B[0].toFixed(1)}" y2="${B[1].toFixed(1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity="${op}" ${extra}/>`;
+}
+function ticks(f,sd,n,col){
+  const A=f.p[sd[0]],B=f.p[sd[1]],m=mid(A,B),d=unit(vec(A,B)),nx=-d[1],ny=d[0];let s='';
+  for(let i=0;i<n;i++){const o=(i-(n-1)/2)*5.5,cx=m[0]+d[0]*o,cy=m[1]+d[1]*o;
+    s+=`<line x1="${(cx-nx*6.5).toFixed(1)}" y1="${(cy-ny*6.5).toFixed(1)}" x2="${(cx+nx*6.5).toFixed(1)}" y2="${(cy+ny*6.5).toFixed(1)}" stroke="${col}" stroke-width="2.6" stroke-linecap="round"/>`;}
+  return s;
+}
+function chevrons(f,sd,n,col){
+  const A=f.p[sd[0]],B=f.p[sd[1]],m=mid(A,B),d=unit(vec(A,B)),nx=-d[1],ny=d[0];let s='';
+  for(let i=0;i<n;i++){const o=(i-(n-1)/2)*7,cx=m[0]+d[0]*o,cy=m[1]+d[1]*o;
+    s+=`<polyline points="${P2([cx-d[0]*3+nx*5,cy-d[1]*3+ny*5])} ${P2([cx+d[0]*3,cy+d[1]*3])} ${P2([cx-d[0]*3-nx*5,cy-d[1]*3-ny*5])}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;}
+  return s;
+}
+function arcs(f,an,r,n,col,fillOp,dot){
+  const [a,v,b]=an.split('');const V=f.p[v],A=f.p[a],B=f.p[b];
+  const u1=unit(vec(V,A)),u2=unit(vec(V,B)),cr=u1[0]*u2[1]-u1[1]*u2[0],sw=cr>0?1:0;
+  const at=(u,rr)=>[V[0]+u[0]*rr,V[1]+u[1]*rr];
+  let s='';
+  if(fillOp){s+=`<path d="M${P2(V)} L${P2(at(u1,r))} A${r} ${r} 0 0 ${sw} ${P2(at(u2,r))} Z" fill="${col}" fill-opacity="${fillOp}"/>`;}
+  for(let i=0;i<n;i++){const rr=r+i*4.6;
+    s+=`<path d="M${P2(at(u1,rr))} A${rr} ${rr} 0 0 ${sw} ${P2(at(u2,rr))}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/>`;}
+  if(dot){const bis=unit([u1[0]+u2[0],u1[1]+u2[1]]);const d=at(bis,r*.62);
+    s+=`<circle cx="${d[0].toFixed(1)}" cy="${d[1].toFixed(1)}" r="3.8" fill="${col}"/>`;}
+  return s;
+}
+function rightMark(f,an,col,fill){
+  const [a,v,b]=an.split('');const V=f.p[v],u1=unit(vec(V,f.p[a])),u2=unit(vec(V,f.p[b])),z=11;
+  const A=[V[0]+u1[0]*z,V[1]+u1[1]*z],C=[A[0]+u2[0]*z,A[1]+u2[1]*z],B=[V[0]+u2[0]*z,V[1]+u2[1]*z];
+  return `<polygon points="${P2(V)} ${P2(A)} ${P2(C)} ${P2(B)}" fill="${fill?col:'none'}" fill-opacity=".25" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/>`;
+}
+
+/* ---------- 条件の描画 ---------- */
+function drawCond(f,c,i,colored){
+  const col=colored?CCOL[i]:'#555';let s='';
+  if(c.k==='S'){
+    const same=nSide(c.x)===nSide(c.y);
+    if(colored)[c.x,c.y].forEach(sd=>{s+=segLine(f,sd[0],sd[1],col,same?9:7,.38);});
+    if(!same)[c.x,c.y].forEach(sd=>{s+=ticks(f,sd,c.tc,col);});
+  }else{
+    [c.x,c.y].forEach(an=>{
+      if(c.r)s+=rightMark(f,an,col,colored);
+      else s+=arcs(f,an,19+i*5+(f.ang(an)<38?9:0),c.tc,col,colored?.3:0,colored);
+    });
+  }
+  return s;
+}
+
+/* ---------- 図全体（状態 st = {n:ヒント段階}） ---------- */
+function figSVG(P,st){
+  const f=P.f,n=st.n||0,C=P.conds;let s=`<svg viewBox="0 0 ${f.W} ${f.H}" class="fig" role="img" aria-label="問題の図">`;
+  /* 三角形の塗り */
+  if(P.tri&&n>=1){[0,1].forEach(i=>{
+    const pts=P.tri[i].split('').map(l=>P2(f.p[l])).join(' ');
+    s+=`<polygon points="${pts}" fill="${i?'#9775fa':'#ffa94d'}" fill-opacity=".24" stroke="${i?'#7048e8':'#f08c00'}" stroke-width="2.6" stroke-dasharray="${i?'8 5':'0'}" stroke-linejoin="round"/>`;});}
+  /* 平行線 ℓ m */
+  f.lines.forEach(l=>{const A=f.p[l.a],B=f.p[l.b],d=unit(vec(A,B)),e=22;
+    const a=[A[0]-d[0]*e,A[1]-d[1]*e],b=[B[0]+d[0]*e,B[1]+d[1]*e];
+    s+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="#868e96" stroke-width="1.6"/>`;
+    s+=`<text x="${(b[0]-2).toFixed(1)}" y="${(b[1]-10).toFixed(1)}" font-size="17" font-style="italic" fill="#495057" text-anchor="middle">${l.t}</text>`;});
+  /* 辺 */
+  f.segs.forEach(([a,b])=>{s+=segLine(f,a,b,'#2b2f36',2.4,1);});
+  f.dash.forEach(([a,b])=>{s+=segLine(f,a,b,'#2b2f36',2,1,'stroke-dasharray="6 4"');});
+  /* 平行の印 */
+  f.par.forEach((g,j)=>{g.forEach(sd=>{s+=chevrons(f,sd,j+1,'#555');});});
+  /* 補助（たす・ひく用の薄い角） */
+  C.forEach((c,i)=>{if(c.extraA&&n>=i+1)c.extraA.forEach(an=>{s+=arcs(f,an,15,1,'#868e96',.18,false);});});
+  /* 仮定の印（まだ色がついていないもの） */
+  C.forEach((c,i)=>{if(c.given&&i>=n)s+=drawCond(f,c,i,false);});
+  /* 色つき */
+  C.forEach((c,i)=>{if(i<n)s+=`<g class="${i===n-1&&!st.goal?'pulse':''}">${drawCond(f,c,i,true)}</g>`;});
+  /* ゴール */
+  if(st.goal&&P.goal&&P.goal.draw){
+    const d=P.goal.draw,col=CCOL[3];
+    (d.S||[]).forEach(sd=>{s+=segLine(f,sd[0],sd[1],col,8,.4);});
+    (d.P||[]).forEach(sd=>{s+=segLine(f,sd[0],sd[1],col,6,.35);s+=chevrons(f,sd,1,col);});
+    (d.A||[]).forEach(an=>{s+=arcs(f,an,30,2,col,.28,true);});
+  }
+  /* 文字 */
+  f.tx.forEach(t=>{const q=f.p[t.at];s+=`<text x="${(q[0]+(t.dx||0)).toFixed(1)}" y="${(q[1]+(t.dy||0)).toFixed(1)}" font-size="${t.fs||17}" font-style="italic" text-anchor="middle" fill="#495057">${t.t}</text>`;});
+  Object.keys(f.p).forEach(n2=>{
+    if(f.nolab.includes(n2)||/[a-z]/.test(n2))return;
+    const q=f.p[n2];let off=f.lab[n2];
+    if(!off){const nb=[...(f.nb[n2]||[])];let cx=0,cy=0;nb.forEach(m=>{cx+=f.p[m][0];cy+=f.p[m][1];});
+      let v=nb.length?[q[0]-cx/nb.length,q[1]-cy/nb.length]:[0,0];
+      if(Math.hypot(...v)>=7){const u=unit(v);off=[u[0]*16,u[1]*16];}
+      else if(nb.length>=3)off=[0,-16];
+      else{const u=unit([q[0]-f.c[0],q[1]-f.c[1]]);off=[u[0]*16,u[1]*16];}}
+    s+=`<text x="${(q[0]+off[0]).toFixed(1)}" y="${(q[1]+off[1]+1).toFixed(1)}" font-size="17" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1f2933">${n2}</text>`;
+  });
+  return s+'</svg>';
+}
+
+/* ---------- 条件ヘルパ ---------- */
+const GIV=new Set(['仮定','直角','中点','二等分線','垂線','折り返し','回転']);
+function mkCond(k,x,y,why,o){
+  const c=Object.assign({k,x,y,why:why||'仮定'},o||{});
+  c.given=(o&&o.g!==undefined)?o.g:GIV.has(c.why);
+  return c;
+}
+const S=(x,y,why,o)=>mkCond('S',x,y,why,o);
+const A=(x,y,why,o)=>mkCond('A',x,y,why,o);
+
+/* ---------- 合同条件の文 ---------- */
+const CONDTXT={
+  SSS:'3組の辺がそれぞれ等しい',
+  SAS:'2組の辺とその間の角がそれぞれ等しい',
+  ASA:'1組の辺とその両端の角がそれぞれ等しい',
+  'RHS-s':'直角三角形の斜辺と他の一辺がそれぞれ等しい',
+  'RHS-a':'直角三角形の斜辺と1つの鋭角がそれぞれ等しい'
+};
+const COND3=['SSS','SAS','ASA'], COND5=['SSS','SAS','ASA','RHS-s','RHS-a'];
+const ISO_WORDS=['二等辺三角形','正三角形','直角三角形','合同な三角形'];
+
+/* ---------- 問題の前処理 ---------- */
+function prep(P){
+  P.f=mkFig(P.fig());
+  const cnt={S:0,A:0};
+  P.conds.forEach(c=>{cnt[c.k]++;c.tc=cnt[c.k];});
+  /* 距離・角の候補名 */
+  const f=P.f,sides=new Map(),angs=new Map();
+  const addS=n=>{const k=nSide(n);if(!sides.has(k)&&f.p[n[0]]&&f.p[n[1]])sides.set(k,n);};
+  f.segs.forEach(([a,b])=>addS(a+b));
+  P.conds.forEach(c=>{if(c.k==='S'){addS(c.x);addS(c.y);}});
+  ((P.goal&&P.goal.draw&&P.goal.draw.S)||[]).forEach(addS);
+  /* 角の候補（辺でつながる点どうし） */
+  Object.keys(f.nb).forEach(v=>{const nb=[...f.nb[v]];
+    for(let i=0;i<nb.length;i++)for(let j=i+1;j<nb.length;j++){const nm=nb[i]+v+nb[j];
+      if(f.ang(nm)<176)angs.set(nk('∠'+nm),'∠'+nm);}});
+  P.conds.forEach(c=>{if(c.k==='A'){angs.set(nk('∠'+c.x),'∠'+c.x);angs.set(nk('∠'+c.y),'∠'+c.y);}});
+  ((P.goal&&P.goal.draw&&P.goal.draw.A)||[]).forEach(a=>angs.set(nk('∠'+a),'∠'+a));
+  P.sideNames=[...sides.values()];P.angNames=[...angs.values()];
+  P.nHint=P.conds.length+(P.goal?1:0);
+  return P;
+}
+
+/* ---------- 選択肢の自動生成 ---------- */
+function optsSide(P,ans){
+  const f=P.f,L=f.len(ans);let pool=P.sideNames.filter(n=>nk(n)!==nk(ans)&&Math.abs(f.len(n)-L)>L*.03);
+  if(pool.length<3){const extra=Object.keys(f.p).filter(a=>!/[a-z]/.test(a)).flatMap(a=>Object.keys(f.p).filter(b=>a<b&&!/[a-z]/.test(b)).map(b=>a+b))
+    .filter(n=>nk(n)!==nk(ans)&&Math.abs(f.len(n)-L)>L*.03&&!pool.some(q=>nk(q)===nk(n)));pool=pool.concat(shuf(extra));}
+  return shuf([ans,...shuf(pool).slice(0,3)]);
+}
+function optsAng(P,ans){
+  const f=P.f,nm=ans.slice(1),a0=f.ang(nm);
+  let pool=P.angNames.filter(n=>nk(n)!==nk(ans)&&Math.abs(f.ang(n.slice(1))-a0)>1.2);
+  return shuf([ans,...shuf(pool).slice(0,3)]);
+}
+function optsTri(ans){
+  const t=ans.slice(1),perms=[];
+  const go=(a,b)=>{if(!a.length){perms.push(b);return;}for(let i=0;i<a.length;i++)go(a.slice(0,i)+a.slice(i+1),b+a[i]);};
+  go(t,'');
+  return shuf([ans,...shuf(perms.filter(x=>x!==t)).slice(0,3).map(x=>'△'+x)]);
+}
+function parseBlank(P,spec,key){
+  const parts=spec.split('|'),ans=parts[0],m=parts[1]||'';let opts;
+  seed(P.id+':'+key);
+  if(m==='@S')opts=optsSide(P,ans);
+  else if(m==='@A')opts=optsAng(P,ans);
+  else if(m==='@T')opts=optsTri(ans);
+  else if(m==='@C')opts=shuf(P.rhs?COND5.map(k=>CONDTXT[k]):COND3.map(k=>CONDTXT[k]));
+  else opts=shuf(parts);
+  return `<select class="bl" data-ans="${esc(ans)}" aria-label="空らん"><option value="">選ぶ</option>${opts.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join('')}</select>`;
+}
+function markup(P,s,tag){
+  let idx=0,out='',last=0;const re=/\[\[(.+?)\]\]/g;let m;
+  while((m=re.exec(s))){out+=esc(s.slice(last,m.index));out+=parseBlank(P,m[1],tag+'-'+(idx++));last=m.index+m[0].length;}
+  return out+esc(s.slice(last));
+}
+
+/* ---------- 証明の文を組み立てる ---------- */
+function condLines(P,c,i){
+  const n=NUM[i];
+  if(c.lines)return (c.pre?[c.pre]:[]).concat(c.lines.map(l=>l.replace(/\{n\}/g,n)));
+  const L=[];if(c.pre)L.push(c.pre);
+  const an=s=>'∠'+s;
+  if(c.k==='S'){
+    if(nSide(c.x)===nSide(c.y))L.push(`[[${c.x}|@S]]は共通……${n}`);
+    else L.push(`${c.x}＝[[${c.y}|@S]]……${n}`);
+  }else{
+    if(c.why==='対頂角'){L.push('[[対頂角|錯角|同位角|共通角]]が等しいので，');L.push(`${an(c.x)}＝[[${an(c.y)}|@A]]……${n}`);}
+    else if(c.why==='錯角')L.push(`${an(c.x)}＝[[${an(c.y)}|@A]]（[[錯角|同位角|対頂角|共通角]]）……${n}`);
+    else if(c.why==='共通角')L.push(`${an(c.x)}＝[[${an(c.y)}|@A]]（[[共通|対頂角|錯角|仮定]]）……${n}`);
+    else if(c.why==='底角')L.push(`${an(c.x)}＝[[${an(c.y)}|@A]]……${n}`);
+    else if(c.r)L.push(`${an(c.x)}＝[[${an(c.y)}|@A]]＝90°……${n}`);
+    else L.push(`${an(c.x)}＝[[${an(c.y)}|@A]]……${n}`);
+  }
+  return L;
+}
+function buildProof(P){
+  const G=[],T=P.tri;
+  if(P.head)G.push({g:'head',lines:P.head,ind:false});
+  else if(T)G.push({g:'head',lines:[`△${T[0]} と △${T[1]} で，`]});
+  P.conds.forEach((c,i)=>G.push({g:'c'+i,lines:condLines(P,c,i),ind:true}));
+  const nums=P.conds.map((_,i)=>NUM[i]).join('・');
+  if(T&&P.cond)G.push({g:'tail',lines:[`${nums}より，[[${CONDTXT[P.cond]}|@C]]ので，`,`△${T[0]}≡[[△${T[1]}|@T]]といえる。`]});
+  if(P.goal)G.push({g:'goal',lines:P.goal.lines});
+  return G;
+}
+function proofHTML(P){
+  const G=buildProof(P);
+  return `<div class="proof"><div class="pl"><span class="lab">【証明】</span></div>`+G.map(g=>
+    `<div class="grp" data-g="${g.g}">`+g.lines.map((l,j)=>`<div class="pl${g.ind?' ind':''}" data-g="${g.g}">${markup(P,l,g.g+j)}</div>`).join('')+'</div>').join('')+'</div>';
+}
+
+/* ---------- ヒント文 ---------- */
+const nm=(c,s)=>c.k==='A'?'∠'+s:s;
+function condHint(P,c,i){
+  const col=`<b class="c${i}">${CN[i]}</b>`;
+  const x=nm(c,c.x),y=nm(c,c.y);
+  const eq=`<b>${x}＝${y}</b>`;
+  const ex=c.extraA?c.extraA.map(a=>'∠'+a).join('・'):'';
+  if(c.t)return {title:c.ht||'ここに目をつけよう',html:c.t.replace(/\{c\}/g,col).replace(/\{eq\}/g,eq)};
+  if(c.k==='S'){
+    if(nSide(c.x)===nSide(c.y))return {title:'共通な辺をさがそう',html:`${col}の辺 <b>${c.x}</b> は、2つの三角形が<b>両方にふくんでいる辺</b>です。問題文には書かれていませんが、図から自分で見つけ出します。証明では「${c.x}は共通」と書きます。`};
+    if(c.why==='中点')return {title:'中点で長さが等しい',html:`中点で2つに分けた長さは等しいので、${eq}です。${col}の辺に目をつけましょう。`};
+    if(c.why==='正三角形'||c.why==='正方形')return {title:'正三角形（正方形）の辺は等しい',html:`正三角形（正方形）の辺はすべて等しいので、${eq}です。${col}の辺に目をつけます。`};
+    return {title:'等しい辺に目をつけよう',html:`問題文（仮定）より ${eq} です。図の${col}の辺（同じ数の印）に目をつけます。`};
+  }
+  if(c.r)return {title:'直角（90°）に目をつけよう',html:`垂線をおろしているので、どちらも <b>90°</b> です。${col}の直角の印（□）に目をつけましょう。${eq}（＝90°）。`};
+  switch(c.why){
+    case '対頂角':return {title:'対頂角に目をつけよう',html:`2直線が交わってできる、向かい合った角を<b>対頂角</b>といいます。対頂角は必ず等しいので、${eq}です（${col}の角）。`};
+    case '錯角':return {title:'平行線の錯角に目をつけよう',html:`平行な2本の線に、1本の線が交わっています。<b>Z の形</b>の位置にある角が<b>錯角</b>で、平行なら必ず等しくなります。${eq}（${col}の角）。`};
+    case '共通角':return {title:'共通な角をさがそう',html:`${x} と ${y} は、じつは<b>同じ角</b>です（2つの三角形がどちらもふくんでいる角）。${col}の角に目をつけましょう。証明では「共通」と書きます。`};
+    case '底角':return {title:'二等辺三角形の底角に目をつけよう',html:`二等辺三角形の<b>2つの底角は等しい</b>ので、${eq}です（${col}の角）。問題文には書かれていない、自分で見つける条件です。`};
+    case '折り返し':return {title:'折り返した角は等しい',html:`折り目で折り返すと、ぴったり重なる角は等しくなります。${eq}（${col}の角）。`};
+    case '二等分線':return {title:'角の二等分線は角を半分にする',html:`角の二等分線は、角を同じ大きさの2つに分けます。${eq}（${col}の角）。`};
+    case '角をたす':return {title:'角をたして等しくする',html:`${col}の2つの角は、どちらも <b>${ex}</b>（うすい灰色の角）に <b>${c.w||'60°'}</b> をたした角です。同じ大きさに同じ大きさをたしたのだから、${eq}になります。`};
+    case '角をひく':return {title:'角をひいて等しくする',html:`${col}の2つの角は、どちらも ${c.w||'60°'} から <b>${ex}</b>（うすい灰色の角）をひいた角です。同じ大きさから同じ大きさをひいたのだから、${eq}になります。`};
+    case '回転':return {title:'回転した角',html:`${eq}です。`};
+    default:return {title:'等しい角に目をつけよう',html:`問題文（仮定）より ${eq} です。図の${col}の角に目をつけます。`};
+  }
+}
+function hintInfo(P,k){ /* k: 1始まり */
+  const nC=P.conds.length;
+  if(k<=nC){
+    const c=P.conds[k-1],h=condHint(P,c,k-1);let html=h.html;
+    if(k===1&&P.tri)html=`まず <b>△${P.tri[0]}</b>（オレンジ）と <b>△${P.tri[1]}</b>（むらさき）の2つの三角形に目をつけます。<br>`+html;
+    if(k===nC&&!P.goal&&P.cond)html+=`<br>これで ${nC} つそろいました。使える合同条件は「<b>${CONDTXT[P.cond]}</b>」です。`;
+    if(k===nC&&P.cond&&P.goal)html+=`<br>${nC} つそろいました。使える合同条件は「<b>${CONDTXT[P.cond]}</b>」です。`;
+    return {title:`ヒント${k}　${h.title}`,html,hl:['c'+(k-1)].concat(k===1?['head']:[]).concat(k===nC&&!P.goal?['tail']:[]),ci:k-1};
+  }
+  return {title:`ヒント${k}　ゴールを確認しよう`,html:P.goal.hint||'',hl:['goal'].concat(P.cond?['tail']:[]),ci:3,goal:true};
+}
+
+/* ---------- 問題カードの生成 ---------- */
+function problemCard(P,opt={}){
+  const sec=document.createElement('section');sec.className='card prob';sec.id='p-'+P.id;
+  const done=LS.get('goudou:'+P.id)==='ok';
+  const kind=P.kind||'pr';
+  const tagname={ex:'例題',pr:'練習',ts:'テスト'}[kind];
+  const hintsOn=!opt.noHint&&kind!=='ts';
+  const hb=hintsOn?`<div class="hintbar">${Array.from({length:P.nHint},(_,i)=>`<button class="h${Math.min(i,3)}" data-h="${i+1}" ${i?'disabled':''}>ヒント${i+1}</button>`).join('')}<button class="plain" data-hide>ヒントをかくす</button></div><div class="hinttext"></div>`:'';
+  sec.innerHTML=`<header><span class="tag ${kind}">${tagname}</span><b>${esc(P.lab||'')}</b><span class="done">${done?'✔ 完成ずみ':''}</span></header>
+  <div class="stem">${esc(P.stem)}</div>
+  <div class="cols"><div class="figbox"><div class="figwrap"></div></div>
+  <div class="work">${hb}${proofHTML(P)}
+  <div class="acts"><button data-check>答え合わせ</button><button class="sub" data-show ${opt.noReveal?'hidden':''}>答えを見る</button><button class="gray" data-reset>やり直し</button><span class="result" aria-live="polite"></span></div></div></div>`;
+  const st={n:0,goal:false};
+  const wrap=sec.querySelector('.figwrap');
+  const draw=()=>{wrap.innerHTML=figSVG(P,st);};draw();
+  const grp=sec.querySelectorAll('.pl[data-g]');
+  const setHL=(gs,ci)=>{grp.forEach(e=>{e.classList.remove('hl','hl0','hl1','hl2','hl3');if(gs&&gs.includes(e.dataset.g))e.classList.add('hl','hl'+ci);});};
+  const text=sec.querySelector('.hinttext');
+  sec.querySelectorAll('.hintbar button[data-h]').forEach(b=>b.addEventListener('click',()=>{
+    const k=+b.dataset.h,h=hintInfo(P,k);
+    st.n=h.goal?P.conds.length:k;st.goal=!!h.goal;draw();
+    text.classList.add('show');text.innerHTML=`<div class="ht">${esc(h.title)}</div>${h.html}`;
+    setHL(h.hl,h.ci);
+    sec.querySelectorAll('.hintbar button[data-h]').forEach(x=>{const j=+x.dataset.h;x.classList.toggle('on',j===k);if(j===k+1)x.disabled=false;});
+  }));
+  const hide=sec.querySelector('[data-hide]');
+  if(hide)hide.addEventListener('click',()=>{st.n=0;st.goal=false;draw();text.classList.remove('show');setHL(null);
+    sec.querySelectorAll('.hintbar button[data-h]').forEach(x=>x.classList.remove('on'));});
+  const res=sec.querySelector('.result');
+  const sels=()=>[...sec.querySelectorAll('select.bl')];
+  sec.querySelector('[data-check]').addEventListener('click',()=>{
+    let ng=0,empty=0;
+    sels().forEach(s=>{s.classList.remove('ok','ng','shown');
+      if(!s.value){empty++;s.classList.add('ng');return;}
+      if(nk(s.value)===nk(s.dataset.ans))s.classList.add('ok');else{ng++;s.classList.add('ng');}});
+    if(!ng&&!empty){res.className='result ok';res.textContent='🎉 全部正解！ 証明が完成しました。';LS.set('goudou:'+P.id,'ok');sec.querySelector('.done').textContent='✔ 完成ずみ';
+      document.dispatchEvent(new CustomEvent('goudou-progress'));}
+    else{res.className='result ng';res.textContent=`まちがい ${ng} か所・未入力 ${empty} か所があります。`+(hintsOn?'ヒントを使ってもう一度考えてみましょう。':'');}
+  });
+  const show=sec.querySelector('[data-show]');
+  if(show)show.addEventListener('click',()=>{sels().forEach(s=>{s.value=s.dataset.ans;s.classList.remove('ok','ng');s.classList.add('shown');});
+    res.className='result';res.textContent='答えを表示しました。もう一度、自分で書いてみましょう。';});
+  sec.querySelector('[data-reset]').addEventListener('click',()=>{sels().forEach(s=>{s.value='';s.classList.remove('ok','ng','shown');});res.textContent='';});
+  sec._P=P;sec._sels=sels;
+  return sec;
+}
+
+'use strict';
+/* =========================================================
+   問題データ（図は座標から計算して作るので、等しい長さ・角はぴったり等しい）
+   ========================================================= */
+const PB={};
+const mk=o=>{PB[o.id]=prep(o);return PB[o.id];};
+
+/* ---------- 共通の図の形 ---------- */
+// 2直線が交わる（辺ad・cbは左右の辺）  L=a,b,c,d,e の5文字
+const cross=(L,par)=>({pts:pt(L,[[55,35],[245,185],[245,35],[55,185],[150,110]]),
+  segs:`${L[0]}${L[4]} ${L[4]}${L[1]} ${L[2]}${L[4]} ${L[4]}${L[3]} ${L[0]}${L[3]} ${L[2]}${L[1]}`,
+  par:par?[[L[0]+L[3],L[2]+L[1]]]:[]});
+// 2直線が交わる（辺ac・dbは上下の辺）
+const crossTB=L=>({pts:pt(L,[[55,35],[245,185],[245,35],[55,185],[150,110]]),
+  segs:`${L[0]}${L[4]} ${L[4]}${L[1]} ${L[2]}${L[4]} ${L[4]}${L[3]} ${L[0]}${L[2]} ${L[3]}${L[1]}`});
+// 平行な2本の線の間で交わる  L=p1,p2,q1,q2,e（上段 p1 p2，下段 q1 q2、線は p1-q2 と p2-q1）
+const parX=(L,lm)=>{const p=pt(L.slice(0,4),[[70,40],[210,40],[90,180],[230,180]]);
+  p[L[4]]=inter(p[L[0]],p[L[3]],p[L[1]],p[L[2]]);
+  return {pts:p,segs:`${L[0]}${L[4]} ${L[4]}${L[3]} ${L[1]}${L[4]} ${L[4]}${L[2]} ${L[0]}${L[1]} ${L[2]}${L[3]}`,
+    par:[[L[0]+L[1],L[2]+L[3]]],lines:lm?[{a:L[0],b:L[1],t:'ℓ'},{a:L[2],b:L[3],t:'m'}]:[]};};
+// 二等辺三角形（頂点が上）L=頂点,左,右
+const iso=L=>pt(L,[[150,20],[40,195],[260,195]]);
+
+/* =================== 第1章 SSS =================== */
+mk({id:'sss-e1',kind:'ex',lab:'例題1',stem:'四角形ABCDについて，AB＝AD，BC＝DC ならば，△ABC≡△ADC となることを証明しなさい。',
+  fig:()=>({pts:pt('ABCD',[[150,18],[55,105],[150,205],[245,105]]),segs:'AB BC CD DA AC'}),
+  tri:['ABC','ADC'],conds:[S('AB','AD'),S('BC','DC'),S('AC','AC','共通')],cond:'SSS'});
+mk({id:'sss-p1',kind:'pr',lab:'練習1(1)',stem:'四角形ABCDについて，AB＝BC，AD＝CD のとき，△ABD≡△CBD となることを証明しなさい。',
+  fig:()=>{const B=[60,30],D=[240,190],C=[230,45],A=refl(C,B,D);return {pts:{A,B,C,D},segs:'AB BC CD DA BD'};},
+  tri:['ABD','CBD'],conds:[S('AB','CB'),S('AD','CD'),S('BD','BD','共通')],cond:'SSS'});
+mk({id:'sss-p2',kind:'pr',lab:'練習1(2)',stem:'四角形ABCDについて，AB＝CD，AD＝BC ならば，△ABD≡△CDB であることを証明しなさい。',
+  fig:()=>({pts:pt('ABCD',[[80,25],[30,190],[220,190],[270,25]]),segs:'AB BC CD DA BD'}),
+  tri:['ABD','CDB'],conds:[S('AB','CD'),S('AD','CB'),S('BD','BD','共通')],cond:'SSS'});
+mk({id:'sss-p3',kind:'pr',lab:'練習1(3)',stem:'△ABC と △DCB について，AB＝DC，AC＝DB ならば，△ABC≡△DCB といえる。このことを証明しなさい。',
+  fig:()=>({pts:pt('ABCD',[[105,35],[40,190],[260,190],[195,35]]),segs:'AB BC CD AC DB'}),
+  tri:['ABC','DCB'],conds:[S('AB','DC'),S('AC','DB'),S('BC','BC','共通')],cond:'SSS'});
+mk({id:'sss-t1',kind:'ts',lab:'テスト(1)',stem:'次の図で AB＝BC，AD＝CD ならば △ABD≡△CBD となることを証明しなさい。',
+  fig:()=>({pts:pt('ABCD',[[165,30],[40,115],[165,200],[115,115]]),segs:'AB BC CD DA BD'}),
+  tri:['ABD','CBD'],conds:[S('AB','CB'),S('AD','CD'),S('BD','BD','共通')],cond:'SSS'});
+mk({id:'sss-t2',kind:'ts',lab:'テスト(2)',stem:'次の図で AB＝DC かつ AC＝DB ならば △ABC≡△DCB となることを証明しなさい。',
+  fig:()=>({pts:pt('ABCD',[[105,195],[40,40],[260,40],[195,195]]),segs:'AB BC CD AC DB'}),
+  tri:['ABC','DCB'],conds:[S('AB','DC'),S('AC','DB'),S('BC','BC','共通')],cond:'SSS'});
+
+/* =================== 第2章 SAS =================== */
+mk({id:'sas-e2',kind:'ex',lab:'例題2',stem:'2本の等しい長さの線分AB・CDが点Oで交わっている。AO＝CO，DO＝BO ならば，△ADO≡△CBO となることを証明しなさい。',
+  fig:()=>cross('ABCDO'),tri:['ADO','CBO'],
+  conds:[S('AO','CO'),S('DO','BO'),A('AOD','COB','対頂角')],cond:'SAS'});
+mk({id:'sas-p2a',kind:'pr',lab:'練習2(1)',stem:'線分ABと線分CDが点Eで交わっている。AE＝BE かつ CE＝DE のとき，△AEC≡△BED となることを証明せよ。',
+  fig:()=>crossTB('ABCDE'),tri:['AEC','BED'],
+  conds:[S('AE','BE'),S('CE','DE'),A('AEC','BED','対頂角')],cond:'SAS'});
+mk({id:'sas-p2b',kind:'pr',lab:'練習2(2)',stem:'線分ABと線分CDが点Eで交わっている。AE＝BE かつ CE＝DE のとき，△ADE≡△BCE となることを証明せよ。',
+  fig:()=>cross('ABCDE'),tri:['ADE','BCE'],
+  conds:[S('AE','BE'),S('CE','DE'),A('AED','BEC','対頂角')],cond:'SAS'});
+mk({id:'sas-t2',kind:'ts',lab:'テスト',stem:'線分ACと線分DBが点Eで交わっている。AE＝CE かつ BE＝DE のとき，△ABE≡△CDE となることを証明せよ。',
+  fig:()=>cross('ACDBE'),tri:['ABE','CDE'],
+  conds:[S('AE','CE'),S('BE','DE'),A('AEB','CED','対頂角')],cond:'SAS'});
+mk({id:'sas-e3',kind:'ex',lab:'例題3',stem:'次の図で AB＝AC かつ AD＝AE ならば △ABD≡△ACE となることを証明せよ。',
+  fig:()=>{const A=[150,25],B=[50,190],C=[250,190];return {pts:{A,B,C,E:lerp(A,B,.6),D:lerp(A,C,.6)},segs:'AE EB BC CD DA BD CE'};},
+  tri:['ABD','ACE'],conds:[S('AB','AC'),S('AD','AE'),A('BAD','CAE','共通角')],cond:'SAS'});
+mk({id:'sas-p3a',kind:'pr',lab:'練習3(1)',stem:'次の図で AB＝AC かつ AD＝AE ならば △ABD≡△ACE となることを証明せよ。',
+  fig:()=>{const A=[40,110],B=[240,30],C=[240,190];return {pts:{A,B,C,E:lerp(A,B,.55),D:lerp(A,C,.55)},segs:'AE EB BC CD DA BD CE'};},
+  tri:['ABD','ACE'],conds:[S('AB','AC'),S('AD','AE'),A('BAD','CAE','共通角')],cond:'SAS'});
+mk({id:'sas-p3b',kind:'pr',lab:'練習3(2)',stem:'次の図で AB＝CB，BE＝BD ならば △AEB≡△CDB となることを証明せよ。',
+  fig:()=>{const B=[150,25],A=[50,190],C=[250,190];return {pts:{A,B,C,D:lerp(B,A,.6),E:lerp(B,C,.6)},segs:'BD DA AC CE EB AE CD'};},
+  tri:['AEB','CDB'],conds:[S('AB','CB'),S('BE','BD'),A('ABE','CBD','共通角')],cond:'SAS'});
+mk({id:'sas-t3',kind:'ts',lab:'テスト',stem:'次の図で PQ＝PR かつ PS＝PT ならば △PQS≡△PRT となることを証明せよ。',
+  fig:()=>{const P=[40,110],Q=[250,35],R=[250,185];return {pts:{P,Q,R,T:lerp(P,Q,.6),S:lerp(P,R,.6)},segs:'PT TQ QR RS SP QS RT'};},
+  tri:['PQS','PRT'],conds:[S('PQ','PR'),S('PS','PT'),A('QPS','RPT','共通角')],cond:'SAS'});
+
+/* =================== 第3章 ASA =================== */
+const fgA=()=>({pts:pt('ABCD',[[105,45],[60,190],[240,190],[195,45]]),segs:'AB BC CD AC DB'});
+mk({id:'asa-e4',kind:'ex',lab:'例題4',stem:'右の図で，∠ABC＝∠DCB，∠ACB＝∠DBC ならば，△ABC≡△DCB となることを証明しなさい。',
+  fig:fgA,tri:['ABC','DCB'],conds:[A('ABC','DCB'),A('ACB','DBC'),S('BC','BC','共通')],cond:'ASA'});
+mk({id:'asa-p4a',kind:'pr',lab:'練習4(1)',stem:'次の図で，∠ABC＝∠DCB，∠ACB＝∠DBC ならば，△ABC≡△DCB となることを証明しなさい。',
+  fig:()=>({pts:pt('ABCD',[[105,190],[60,45],[240,45],[195,190]]),segs:'AB BC CD AC DB'}),
+  tri:['ABC','DCB'],conds:[A('ABC','DCB'),A('ACB','DBC'),S('BC','BC','共通')],cond:'ASA'});
+mk({id:'asa-p4b',kind:'pr',lab:'練習4(2)',stem:'次の図で ∠PQR＝∠SRQ かつ ∠PRQ＝∠SQR のとき △PQR≡△SRQ であることを証明せよ。',
+  fig:()=>({pts:pt('PQRS',[[105,190],[60,35],[240,35],[195,190]]),segs:'PQ QR RS PR QS'}),
+  tri:['PQR','SRQ'],conds:[A('PQR','SRQ'),A('PRQ','SQR'),S('QR','QR','共通')],cond:'ASA'});
+mk({id:'asa-t4',kind:'ts',lab:'テスト',stem:'次の図で ∠CAB＝∠DBA＝90° かつ ∠CBA＝∠DAB のとき △CAB≡△DBA であることを証明せよ。',
+  fig:()=>({pts:pt('ABCD',[[70,190],[230,190],[70,60],[230,60]]),segs:'AB AC BD AD BC'}),
+  tri:['CAB','DBA'],conds:[A('CAB','DBA','直角',{r:true}),A('CBA','DAB','仮定'),S('AB','AB','共通')],cond:'ASA'});
+mk({id:'asa-e5',kind:'ex',lab:'例題5',stem:'ℓ∥m，AB＝CD のとき，△AEB≡△DEC となることを証明しなさい。',
+  fig:()=>parX('ABCDE',true),tri:['AEB','DEC'],
+  conds:[S('AB','DC'),A('BAE','CDE','錯角',{pre:'ここで ℓ∥m なので，'}),A('ABE','DCE','錯角')],cond:'ASA'});
+mk({id:'asa-p5a',kind:'pr',lab:'練習5(1)',stem:'ℓ∥m，AC＝DB のとき，△AOC≡△BOD となることを証明しなさい。',
+  fig:()=>parX('CABDO',true),tri:['AOC','BOD'],
+  conds:[S('AC','DB'),A('ACO','BDO','錯角',{pre:'ここで ℓ∥m なので，'}),A('CAO','DBO','錯角')],cond:'ASA'});
+mk({id:'asa-p5b',kind:'pr',lab:'練習5(2)',stem:'AD∥CB，AD＝CB のとき，△ADO≡△BCO となることを証明しなさい。',
+  fig:()=>parX('ADCBO',false),tri:['ADO','BCO'],
+  conds:[S('AD','CB'),A('DAO','CBO','錯角',{pre:'ここで AD∥CB なので，'}),A('ADO','BCO','錯角')],cond:'ASA'});
+mk({id:'asa-t5',kind:'ts',lab:'テスト',stem:'AC∥DB，AC＝BD のとき，△AEC≡△BED となることを証明しなさい。',
+  fig:()=>parX('ACDBE',false),tri:['AEC','BED'],
+  conds:[S('AC','BD'),A('EAC','EBD','錯角',{pre:'ここで AC∥DB なので，'}),A('ACE','BDE','錯角')],cond:'ASA'});
+mk({id:'asa-e6',kind:'ex',lab:'例題6',stem:'図で，AO＝BO かつ ∠DAO＝∠CBO，このとき △ADO≡△BCO となることを証明せよ。',
+  fig:()=>cross('ABCDO'),tri:['ADO','BCO'],
+  conds:[S('AO','BO'),A('DAO','CBO'),A('AOD','BOC','対頂角')],cond:'ASA'});
+mk({id:'asa-p6a',kind:'pr',lab:'練習6(1)',stem:'図で，BO＝CO かつ ∠ABO＝∠DCO，このとき △ABO≡△DCO となることを証明せよ。',
+  fig:()=>cross('ADCBO'),tri:['ABO','DCO'],
+  conds:[S('BO','CO'),A('ABO','DCO'),A('AOB','DOC','対頂角')],cond:'ASA'});
+mk({id:'asa-p6b',kind:'pr',lab:'練習6(2)',stem:'図で，AO＝BO かつ ∠CAO＝∠DBO，このとき △AOC≡△BOD となることを証明せよ。',
+  fig:()=>cross('ABDCO'),tri:['AOC','BOD'],
+  conds:[S('AO','BO'),A('CAO','DBO'),A('AOC','BOD','対頂角')],cond:'ASA'});
+mk({id:'asa-t6',kind:'ts',lab:'テスト',stem:'図で，AE＝BE かつ ∠EAC＝∠EBD，このとき △AEC≡△BED であることを証明せよ。',
+  fig:()=>cross('ABDCE'),tri:['AEC','BED'],
+  conds:[S('AE','BE'),A('EAC','EBD'),A('AEC','BED','対頂角')],cond:'ASA'});
+
+/* =================== 第4章 合同から言えること =================== */
+mk({id:'ap-e7',kind:'ex',lab:'例題7',stem:'AC∥DB，AC＝DB のとき，CE＝DE となることを証明しなさい。',
+  fig:()=>parX('ACDBE',false),tri:['AEC','BED'],
+  conds:[S('AC','DB'),A('EAC','EBD','錯角',{pre:'ここで AC∥DB なので，'}),A('ACE','BDE','錯角')],cond:'ASA',
+  goal:{lines:['対応する辺は等しいので，CE＝[[DE|@S]]といえる。'],draw:{S:['CE','DE']},hint:'合同がいえたら、<b>対応する辺や角は等しい</b>といえます。ゴールの CE と DE は、△AEC と △BED で対応する辺です（ピンクの辺）。'}});
+mk({id:'ap-p7a',kind:'pr',lab:'練習7(1)',stem:'図で，BO＝CO かつ ∠ABO＝∠DCO，このとき AB＝CD となることを証明せよ。',
+  fig:()=>cross('ADCBO'),tri:['ABO','DCO'],
+  conds:[S('BO','CO'),A('ABO','DCO'),A('AOB','DOC','対頂角')],cond:'ASA',
+  goal:{lines:['対応する辺は等しいので，AB＝[[DC|@S]]といえる。'],draw:{S:['AB','DC']},hint:'△ABO≡△DCO がいえたので、<b>対応する辺</b>の AB と DC は等しくなります（ピンクの辺）。'}});
+mk({id:'ap-p7b',kind:'pr',lab:'練習7(2)',stem:'ℓ∥m，AC＝DB のとき，CO＝DO となることを証明しなさい。',
+  fig:()=>parX('CABDO',true),tri:['AOC','BOD'],
+  conds:[S('AC','DB'),A('ACO','BDO','錯角',{pre:'ここで ℓ∥m なので，'}),A('CAO','DBO','錯角')],cond:'ASA',
+  goal:{lines:['対応する辺は等しいので，CO＝[[DO|@S]]といえる。'],draw:{S:['CO','DO']},hint:'△AOC≡△BOD がいえたので、<b>対応する辺</b>の CO と DO は等しくなります（ピンクの辺）。'}});
+mk({id:'ap-t7',kind:'ts',lab:'テスト(1)',stem:'図で，∠ABC＝∠DCB，∠ACB＝∠DBC ならば，AC＝DB となることを証明しなさい。',
+  fig:fgA,tri:['ABC','DCB'],conds:[A('ABC','DCB'),A('ACB','DBC'),S('BC','BC','共通')],cond:'ASA',
+  goal:{lines:['対応する辺は等しいので，AC＝[[DB|@S]]といえる。'],draw:{S:['AC','DB']},hint:'△ABC≡△DCB がいえたので、<b>対応する辺</b>の AC と DB は等しくなります。'}});
+mk({id:'ap-e8',kind:'ex',lab:'例題8',stem:'線分ABと線分CDが点Eで交わっている。AE＝BE かつ CE＝DE のとき，AD∥CB となることを証明せよ。',
+  fig:()=>cross('ABCDE',false),tri:['ADE','BCE'],
+  conds:[S('AE','BE'),S('CE','DE'),A('AED','BEC','対頂角')],cond:'SAS',
+  goal:{lines:['対応する角は等しいので，∠DAE＝[[∠CBE|@A]]．','[[錯角|同位角|対頂角|共通角]]が等しいので，AD∥CB といえる。'],draw:{A:['DAE','CBE'],P:['AD','CB']},
+    hint:'合同がいえたら、<b>対応する角は等しい</b>。∠DAE と ∠CBE は<b>錯角</b>の位置にあるので、錯角が等しい → <b>平行</b>（AD∥CB）といえます。'}});
+mk({id:'ap-p8a',kind:'pr',lab:'練習8(1)',stem:'線分ABと線分CDが点Eで交わっている。AE＝BE かつ ∠EAC＝∠EBD のとき，AC∥DB であることを証明せよ。',
+  fig:()=>cross('ABDCE',false),tri:['AEC','BED'],
+  conds:[S('AE','BE'),A('EAC','EBD'),A('AEC','BED','対頂角')],cond:'ASA',
+  goal:{lines:['対応する角は等しいので，∠ACE＝[[∠BDE|@A]]．','[[錯角|同位角|対頂角|共通角]]が等しいので，AC∥DB といえる。'],draw:{A:['ACE','BDE'],P:['AC','DB']},
+    hint:'対応する角 ∠ACE と ∠BDE は錯角の位置です。錯角が等しい → <b>平行</b>（AC∥DB）といえます。'}});
+mk({id:'ap-t8',kind:'ts',lab:'テスト(2)',stem:'線分ACと線分DBが点Eで交わっている。AE＝CE かつ BE＝DE のとき，AB∥DC となることを証明せよ。',
+  fig:()=>cross('ACDBE',false),tri:['ABE','CDE'],
+  conds:[S('AE','CE'),S('BE','DE'),A('AEB','CED','対頂角')],cond:'SAS',
+  goal:{lines:['対応する角は等しいので，∠BAE＝[[∠DCE|@A]]．','[[錯角|同位角|対頂角|共通角]]が等しいので，AB∥DC といえる。'],draw:{A:['BAE','DCE'],P:['AB','DC']},
+    hint:'対応する角 ∠BAE と ∠DCE は錯角の位置です。錯角が等しい → <b>平行</b>（AB∥DC）といえます。'}});
+
+/* =================== 第5章 二等辺三角形 =================== */
+const GOAL_ISO=(a,b,tri,drawA)=>({lines:[`対応する角は等しいので，∠${a}＝[[∠${b}|@A]]．`,`2つの角が等しいので，△${tri}は[[二等辺三角形|正三角形|直角三角形|合同な三角形]]といえる。`],
+  draw:{A:drawA},hint:`合同がいえたら、<b>対応する角は等しい</b>。∠${a} と ∠${b} が等しい（ピンクの角）ので、<b>2つの角が等しい三角形は二等辺三角形</b>といえます。`});
+const PRE_BASE='二等辺三角形の[[底角|頂角|外角|対頂角]]は等しいので，';
+mk({id:'iso-th1',kind:'ex',lab:'定理1の証明',stem:'AB＝AC である二等辺三角形ABCで，∠B＝∠C となること（二等辺三角形の2つの底角は等しい）を証明しなさい。',
+  fig:()=>{const p=iso('ABC');p.D=[150,195];return {pts:p,segs:'AB BD DC CA AD'};},
+  head:['頂角∠BACの二等分線と辺BCの交点をDとする。','△ABD と △ACD で，'],tri:['ABD','ACD'],
+  conds:[S('AB','AC'),A('BAD','CAD','二等分線',{t:'∠BAC の二等分線で、角が同じ大きさの2つに分かれています。{eq}（{c}の角）。'}),S('AD','AD','共通')],cond:'SAS',
+  goal:{lines:['対応する角は等しいので，∠ABD＝[[∠ACD|@A]]．','よって，二等辺三角形の2つの[[底角|頂角|外角|対頂角]]は等しいといえる。'],draw:{A:['ABD','ACD']},
+    hint:'合同がいえたので、対応する角 ∠ABD と ∠ACD は等しくなります。これが<b>二等辺三角形の底角は等しい</b>の証明です。'}});
+const isoE=(f)=>()=>f();
+mk({id:'iso-e1',kind:'ex',lab:'例題1',stem:'△ABC は AB＝AC の二等辺三角形である。辺AC上に点D，辺AB上に点Eをとる。∠DBC＝∠ECB のとき，BD＝CE であることを証明しなさい。',
+  fig:()=>{const p=iso('ABC');p.E=lerp(p.A,p.B,.5);p.D=lerp(p.A,p.C,.5);return {pts:p,segs:'AE EB BC CD DA BD CE'};},
+  tri:['DBC','ECB'],conds:[A('DBC','ECB'),A('DCB','EBC','底角',{pre:PRE_BASE}),S('BC','BC','共通')],cond:'ASA',
+  goal:{lines:['対応する辺は等しいので，BD＝[[CE|@S]]といえる。'],draw:{S:['BD','CE']},hint:'△DBC≡△ECB がいえたので、対応する辺 BD と CE は等しくなります。'}});
+mk({id:'iso-p1a',kind:'pr',lab:'練習1(1)',stem:'△ABC は AB＝AC の二等辺三角形である。辺AB，辺AC上に BD＝CE となる点D，Eをそれぞれとるとき，BE＝CD となることを証明しなさい。',
+  fig:()=>{const p=iso('ABC');p.D=lerp(p.B,p.A,.45);p.E=lerp(p.C,p.A,.45);return {pts:p,segs:'AD DB BC CE EA BE CD'};},
+  tri:['DBC','ECB'],conds:[S('BD','CE'),A('DBC','ECB','底角',{pre:PRE_BASE}),S('BC','BC','共通')],cond:'SAS',
+  goal:{lines:['対応する辺は等しいので，BE＝[[CD|@S]]といえる。'],draw:{S:['BE','CD']},hint:'△DBC≡△ECB がいえたので、対応する辺 BE と CD は等しくなります。'}});
+mk({id:'iso-p1b',kind:'pr',lab:'練習1(2)',stem:'AB＝AC である二等辺三角形ABCの辺AB，ACの中点を，それぞれM，Nとする。このとき ∠ABN＝∠ACM であることを証明しなさい。',
+  fig:()=>{const p=iso('ABC');p.M=mid(p.A,p.B);p.N=mid(p.A,p.C);return {pts:p,segs:'AM MB BC CN NA BN CM'};},
+  tri:['ABN','ACM'],conds:[S('AB','AC'),S('AN','AM','中点',{pre:'点M，Nは辺AB，ACの中点だから，',g:false}),A('BAN','CAM','共通角')],cond:'SAS',
+  goal:{lines:['対応する角は等しいので，∠ABN＝[[∠ACM|@A]]といえる。'],draw:{A:['ABN','ACM']},hint:'△ABN≡△ACM がいえたので、対応する角 ∠ABN と ∠ACM は等しくなります。'}});
+mk({id:'iso-p1c',kind:'pr',lab:'練習1(3)',stem:'AB＝AC である二等辺三角形ABCの ∠B の二等分線と辺ACの交点をM，∠C の二等分線と辺ABの交点をNとする。このとき BM＝CN となることを証明せよ。',
+  fig:()=>{const p=iso('ABC');const t=dist(p.A,p.B)/(dist(p.A,p.B)+dist(p.B,p.C));p.M=lerp(p.A,p.C,t);p.N=lerp(p.A,p.B,t);return {pts:p,segs:'AN NB BC CM MA BM CN'};},
+  tri:['ABM','ACN'],conds:[S('AB','AC'),A('ABM','ACN','二等分線',{lines:['二等辺三角形の底角は等しく，BM，CNはその二等分線だから，','∠ABM＝[[∠ACN|@A]]……{n}'],
+    t:'二等辺三角形の底角 ∠ABC と ∠ACB は等しく、BM と CN はそれぞれを<b>半分</b>に分けています。だから {eq}（{c}の角）。',ht:'底角の半分どうしも等しい'}),A('BAM','CAN','共通角')],cond:'ASA',
+  goal:{lines:['対応する辺は等しいので，BM＝[[CN|@S]]といえる。'],draw:{S:['BM','CN']},hint:'△ABM≡△ACN がいえたので、対応する辺 BM と CN は等しくなります。'}});
+mk({id:'iso-p1d',kind:'pr',lab:'練習1(4)',stem:'△ABC は AB＝AC の二等辺三角形である。辺BC上に BP＝CQ となる2点P，Qをとる。このとき AP＝AQ となることを証明せよ。',
+  fig:()=>{const p=iso('ABC');p.P=lerp(p.B,p.C,.3);p.Q=lerp(p.B,p.C,.7);return {pts:p,segs:'AB BP PQ QC CA AP AQ'};},
+  tri:['ABP','ACQ'],conds:[S('AB','AC'),S('BP','CQ'),A('ABP','ACQ','底角',{pre:PRE_BASE})],cond:'SAS',
+  goal:{lines:['対応する辺は等しいので，AP＝[[AQ|@S]]といえる。'],draw:{S:['AP','AQ']},hint:'△ABP≡△ACQ がいえたので、対応する辺 AP と AQ は等しくなります。'}});
+mk({id:'iso-t1',kind:'ts',lab:'テスト(1)',stem:'AB＝AC である二等辺三角形の辺AB上に点E，辺AC上に点Dを EB＝DC となるようにおく。このとき EC＝DB となることを証明せよ。',
+  fig:()=>{const p=iso('ABC');p.E=lerp(p.B,p.A,.45);p.D=lerp(p.C,p.A,.45);return {pts:p,segs:'AE EB BC CD DA EC DB'};},
+  tri:['EBC','DCB'],conds:[A('EBC','DCB','底角',{pre:PRE_BASE}),S('EB','DC'),S('BC','BC','共通')],cond:'SAS',
+  goal:{lines:['対応する辺は等しいので，EC＝[[DB|@S]]といえる。'],draw:{S:['EC','DB']},hint:'△EBC≡△DCB がいえたので、対応する辺 EC と DB は等しくなります。'}});
+const figFBC=(t,eD,eE)=>()=>{const p=iso('ABC');p.D=lerp(p.A,p.B,t);p.E=lerp(p.A,p.C,t);p.F=inter(p.C,p.D,p.B,p.E);return {pts:p,segs:'AD DB BC CE EA BF FE CF FD'};};
+mk({id:'iso-e2',kind:'ex',lab:'例題2',stem:'AB＝AC である二等辺三角形の辺AB上に点D，辺AC上に点Eを DB＝CE となるようにおき，CDとBEの交点をFとする。このとき，△FBC は二等辺三角形となることを証明しなさい。',
+  fig:()=>{const p=iso('ABC');p.D=lerp(p.B,p.A,.5);p.E=lerp(p.C,p.A,.5);p.F=inter(p.C,p.D,p.B,p.E);return {pts:p,segs:'AD DB BC CE EA BF FE CF FD'};},
+  tri:['DBC','ECB'],conds:[A('DBC','ECB','底角',{pre:'△ABC は AB＝AC の二等辺三角形なので，'}),S('DB','EC'),S('BC','BC','共通')],cond:'SAS',
+  goal:GOAL_ISO('FCB','FBC','FBC',['FCB','FBC'])});
+mk({id:'iso-p1e',kind:'pr',lab:'練習2(1)',stem:'PQ＝PR である二等辺三角形の辺PQ，PR上に，QS＝RT となる点S，Tをおく。QTとRSの交点をOとするとき，△OQR は二等辺三角形となることを証明せよ。',
+  fig:()=>{const p=iso('PQR');p.S=lerp(p.Q,p.P,.45);p.T=lerp(p.R,p.P,.45);p.O=inter(p.Q,p.T,p.R,p.S);return {pts:p,segs:'PS SQ QR RT TP QO OT RO OS'};},
+  tri:['SQR','TRQ'],conds:[A('SQR','TRQ','底角',{pre:'PQ＝PR より，'}),S('QS','RT'),S('QR','QR','共通')],cond:'SAS',
+  goal:GOAL_ISO('OQR','ORQ','OQR',['OQR','ORQ'])});
+mk({id:'iso-p1f',kind:'pr',lab:'練習2(2)',stem:'△ABC と △DCB のそれぞれの辺ACとDBの交点をEとする。AB＝DC，AC＝DB のとき，△EBC は二等辺三角形であることを証明せよ。',
+  fig:()=>{const p=pt('ABCD',[[95,40],[40,190],[260,190],[205,40]]);p.E=inter(p.A,p.C,p.D,p.B);return {pts:p,segs:'AB BC CD AE EC DE EB'};},
+  tri:['ABC','DCB'],conds:[S('AB','DC'),S('AC','DB'),S('BC','BC','共通')],cond:'SSS',
+  goal:GOAL_ISO('EBC','ECB','EBC',['EBC','ECB'])});
+const foldFig=(L)=>()=>{ // L = A D B C P Q R の順の文字
+  const [a,d,b,c,p,q,r]=L.split('');const P=[150,30],Q=[P[0]+120/Math.sin(118*D2R)*Math.cos(118*D2R),150],R=[P[0]+120/Math.sin(56*D2R)*Math.cos(56*D2R),150];
+  const o={};o[a]=[30,30];o[d]=[270,30];o[b]=[30,150];o[c]=[270,150];o[p]=P;o[q]=Q;o[r]=R;
+  return {pts:o,segs:`${a}${p} ${p}${d} ${d}${c} ${c}${r} ${r}${q} ${q}${b} ${b}${a} ${p}${r}`,dash:`${p}${q}`};};
+mk({id:'iso-p1g',kind:'pr',lab:'練習2(3)',stem:'長方形ABCDを線分PQを折り目として折り曲げた。Pは辺AD上，Q，Rは辺BC上の点で，折り曲げると線分PAが線分PRに重なった。このとき △PQR は二等辺三角形となることを証明せよ。',
+  fig:foldFig('ADBCPQR'),conds:[A('APQ','RPQ','折り返し',{pre:'線分PQを折り目として折り曲げたので，'}),A('APQ','PQR','錯角',{pre:'AD∥BC より，'})],
+  goal:{lines:['①・②より，∠RPQ＝[[∠PQR|@A]]．','2つの角が等しいので，△PQRは[[二等辺三角形|正三角形|直角三角形|合同な三角形]]といえる。'],draw:{A:['RPQ','PQR']},
+    hint:'①と②より、∠RPQ と ∠PQR は、どちらも ∠APQ と等しいので等しくなります（ピンクの角）。<b>2つの角が等しい三角形は二等辺三角形</b>です。'}});
+mk({id:'iso-p1h',kind:'pr',lab:'練習2(4)',stem:'△ABC の ∠B の二等分線と辺ACの交点をDとする。点Dを通り辺BCに平行な直線と辺ABの交点をEとする。このとき △EBD は二等辺三角形となることを証明せよ。',
+  fig:()=>{const p=pt('ABC',[[120,25],[35,195],[265,195]]);const t=dist(p.B,p.A)/(dist(p.B,p.A)+dist(p.B,p.C));p.D=lerp(p.A,p.C,t);p.E=lerp(p.A,p.B,t);return {pts:p,segs:'AE EB BC CD DA ED BD',par:[['ED','BC']]};},
+  conds:[A('EBD','CBD','二等分線'),A('EDB','CBD','錯角',{pre:'ED∥BC より，'})],
+  goal:{lines:['①・②より，∠EBD＝[[∠EDB|@A]]．','2つの角が等しいので，△EBDは[[二等辺三角形|正三角形|直角三角形|合同な三角形]]といえる。'],draw:{A:['EBD','EDB']},
+    hint:'①と②より、∠EBD と ∠EDB は、どちらも ∠CBD と等しいので等しくなります（ピンクの角）。<b>2つの角が等しい三角形は二等辺三角形</b>です。'}});
+mk({id:'iso-p1i',kind:'pr',lab:'練習2(5)',stem:'AB＝AC である二等辺三角形の辺AB，ACの中点をそれぞれD，Eとする。CDとBEの交点をFとするとき，△FBC は二等辺三角形となることを証明しなさい。',
+  fig:()=>{const p=iso('ABC');p.D=mid(p.A,p.B);p.E=mid(p.A,p.C);p.F=inter(p.C,p.D,p.B,p.E);return {pts:p,segs:'AD DB BC CE EA BF FE CF FD'};},
+  tri:['DBC','ECB'],conds:[A('DBC','ECB','底角',{pre:'△ABC は AB＝AC の二等辺三角形なので，'}),S('DB','EC','中点',{pre:'点D，Eは辺AB，ACの中点で AB＝AC だから，',g:false}),S('BC','BC','共通')],cond:'SAS',
+  goal:GOAL_ISO('FCB','FBC','FBC',['FCB','FBC'])});
+mk({id:'iso-t2',kind:'ts',lab:'テスト(2)',stem:'AB＝AC である二等辺三角形の辺AB，ACの中点をそれぞれE，Dとする。CDとBEの交点をFとするとき，△FBC は二等辺三角形となることを証明しなさい。',
+  fig:()=>{const p=iso('ABC');p.E=mid(p.A,p.B);p.D=mid(p.A,p.C);p.F=inter(p.B,p.D,p.C,p.E);return {pts:p,segs:'AE EB BC CD DA BF FD CF FE'};},
+  tri:['EBC','DCB'],conds:[A('EBC','DCB','底角',{pre:'△ABC は AB＝AC の二等辺三角形なので，'}),S('EB','DC','中点',{pre:'点E，Dは辺AB，ACの中点で AB＝AC だから，',g:false}),S('BC','BC','共通')],cond:'SAS',
+  goal:GOAL_ISO('FBC','FCB','FBC',['FBC','FCB'])});
+mk({id:'iso-t3',kind:'ts',lab:'テスト(3)',stem:'長方形ABCDを線分EFを折り目として折り曲げた。Eは辺AD上，F，Gは辺BC上の点で，折り曲げると線分EAが線分EGに重なった。このとき △EFG は二等辺三角形となることを証明せよ。',
+  fig:foldFig('ADBCEFG'),conds:[A('AEF','GEF','折り返し',{pre:'線分EFを折り目として折り曲げたので，'}),A('AEF','EFG','錯角',{pre:'AD∥BC より，'})],
+  goal:{lines:['①・②より，∠GEF＝[[∠EFG|@A]]．','2つの角が等しいので，△EFGは[[二等辺三角形|正三角形|直角三角形|合同な三角形]]といえる。'],draw:{A:['GEF','EFG']},
+    hint:'①と②より、∠GEF と ∠EFG は、どちらも ∠AEF と等しいので等しくなります。<b>2つの角が等しい三角形は二等辺三角形</b>です。'}});
+
+/* =================== 第6章 直角三角形 =================== */
+const RHSG=(lines,draw,hint)=>({lines,draw,hint});
+mk({id:'rt-e1',kind:'ex',lab:'例題1',stem:'∠XOY の内部の点Pから，2辺OX，OYに垂線をおろし，その足をA，Bとするとき，PA＝PB ならば，OPは ∠XOY を二等分することを証明しなさい。',
+  fig:()=>{const O=[40,185],X=polar(O,240,38),Y=polar(O,260,0),P=polar(O,190,19);return {pts:{O,X,Y,P,A:foot(P,O,X),B:foot(P,O,Y)},segs:'OA AX OB BY OP PA PB'};},
+  tri:['AOP','BOP'],rhs:true,conds:[S('PA','PB'),A('OAP','OBP','直角',{r:true}),S('OP','OP','共通')],cond:'RHS-s',
+  goal:{lines:['対応する角は等しいので，∠AOP＝[[∠BOP|@A]]．','よって，OPは∠XOYを[[二等分|三等分|2倍|垂直に二等分]]するといえる。'],draw:{A:['AOP','BOP']},
+    hint:'△AOP≡△BOP がいえたので、対応する角 ∠AOP と ∠BOP は等しくなります。角を同じ大きさに分けているので、OP は ∠XOY の<b>二等分線</b>です。'}});
+mk({id:'rt-p3',kind:'pr',lab:'練習3',stem:'∠ABC の二等分線ℓをひき，ℓ上の点Pから辺AB，BCに垂線をおろし，それぞれの垂線の足をQ，Rとする。PQ＝PR になることを証明せよ。',
+  fig:()=>{const B=[40,185],A=polar(B,230,56),C=polar(B,230,0),P=polar(B,150,28),L=polar(B,250,28);return {pts:{A,B,C,P,L,Q:foot(P,B,A),R:foot(P,B,C)},segs:'BQ QA BR RC BP PQ PR PL',nolab:'L',tx:[{t:'ℓ',at:'L',dx:2,dy:-10}]};},
+  tri:['QBP','RBP'],rhs:true,conds:[A('QBP','RBP','二等分線'),A('PQB','PRB','直角',{r:true}),S('BP','BP','共通')],cond:'RHS-a',
+  goal:{lines:['対応する辺は等しいので，PQ＝[[PR|@S]]といえる。'],draw:{S:['PQ','PR']},hint:'△QBP≡△RBP がいえたので、対応する辺 PQ と PR は等しくなります。'}});
+mk({id:'rt-e2',kind:'ex',lab:'例題2',stem:'AB＝AC の二等辺三角形ABCの頂点Bから辺ACに，頂点Cから辺ABに垂線をおろし，それぞれの垂線の足をD，Eとする。このとき，BD＝CE となることを証明しなさい。',
+  fig:()=>{const p=iso('ABC');p.E=foot(p.C,p.A,p.B);p.D=foot(p.B,p.A,p.C);return {pts:p,segs:'AE EB BC CD DA BD CE'};},
+  tri:['EBC','DCB'],rhs:true,conds:[A('EBC','DCB','底角',{pre:'△ABC は二等辺三角形だから，'}),A('BEC','BDC','直角',{r:true}),S('BC','BC','共通')],cond:'RHS-a',
+  goal:{lines:['対応する辺は等しいので，BD＝[[CE|@S]]といえる。'],draw:{S:['BD','CE']},hint:'△EBC≡△DCB がいえたので、対応する辺 BD と CE は等しくなります。'}});
+const gIsoAng=(a,b,tri)=>({lines:[`対応する角は等しいので，∠${a}＝[[∠${b}|@A]]．`,`2つの角が等しいので，△${tri}は[[二等辺三角形|正三角形|直角三角形|合同な三角形]]といえる。`],draw:{A:[a,b]},
+  hint:`△が合同なので、対応する角 ∠${a} と ∠${b} は等しくなります（ピンクの角）。<b>2つの角が等しい三角形は二等辺三角形</b>です。`});
+mk({id:'rt-p4a',kind:'pr',lab:'練習4(1)',stem:'鋭角三角形ABCで，頂点Cから辺ABに垂線CP，頂点Bから辺ACに垂線BQをおろす。PC＝BQ ならば，△ABC は二等辺三角形といえる。このことを証明せよ。',
+  fig:()=>{const p=pt('ABC',[[150,25],[45,190],[255,190]]);p.P=foot(p.C,p.A,p.B);p.Q=foot(p.B,p.A,p.C);return {pts:p,segs:'AP PB BC CQ QA BQ CP'};},
+  tri:['PBC','QCB'],rhs:true,conds:[S('PC','BQ'),A('BPC','CQB','直角',{r:true}),S('BC','BC','共通')],cond:'RHS-s',goal:gIsoAng('ABC','ACB','ABC')});
+mk({id:'rt-p4b',kind:'pr',lab:'練習4(2)',stem:'鋭角三角形PQRで，Q，Rから辺PR，PQに垂線QS，RTをひく。QS＝RT ならば，△PQR は二等辺三角形であることを証明せよ。',
+  fig:()=>{const p=iso('PQR');p.S=foot(p.Q,p.P,p.R);p.T=foot(p.R,p.P,p.Q);return {pts:p,segs:'PT TQ QR RS SP QS RT'};},
+  tri:['TQR','SRQ'],rhs:true,conds:[S('QS','RT'),A('QTR','RSQ','直角',{r:true}),S('QR','QR','共通')],cond:'RHS-s',goal:gIsoAng('PQR','PRQ','PQR')});
+mk({id:'rt-p4c',kind:'pr',lab:'練習4(3)',stem:'鋭角三角形OABで，A，Bから辺OB，OAに垂線AC，BDをひく。AC＝BD ならば，△OAB は二等辺三角形であることを証明せよ。',
+  fig:()=>{const p=pt('OAB',[[35,110],[245,25],[245,195]]);p.C=foot(p.A,p.O,p.B);p.D=foot(p.B,p.O,p.A);return {pts:p,segs:'OD DA AB BC CO AC BD'};},
+  tri:['DAB','CBA'],rhs:true,conds:[S('AC','BD'),A('ADB','BCA','直角',{r:true}),S('AB','AB','共通')],cond:'RHS-s',goal:gIsoAng('OAB','OBA','OAB')});
+mk({id:'rt-t1',kind:'ts',lab:'テスト(1)',stem:'PQ＝PR である二等辺三角形PQRの辺PR，PQにそれぞれ点Q，Rより垂線をおろし，足をS，Tとする。RT＝QS であることを証明せよ。',
+  fig:()=>{const p=iso('PQR');p.S=foot(p.Q,p.P,p.R);p.T=foot(p.R,p.P,p.Q);return {pts:p,segs:'PT TQ QR RS SP QS RT'};},
+  tri:['TQR','SRQ'],rhs:true,conds:[A('TQR','SRQ','底角',{pre:'△PQR は二等辺三角形より底角が等しいので，'}),A('RTQ','QSR','直角',{r:true}),S('QR','QR','共通')],cond:'RHS-a',
+  goal:{lines:['対応する辺は等しいので，RT＝[[QS|@S]]といえる。'],draw:{S:['RT','QS']},hint:'△TQR≡△SRQ がいえたので、対応する辺 RT と QS は等しくなります。'}});
+mk({id:'rt-t2',kind:'ts',lab:'テスト(2)',stem:'AB＝AC である二等辺三角形ABCのB，Cより，辺AC，ABに垂線BP，CQをひく。このとき CQ＝BP となることを証明せよ。',
+  fig:()=>{const p=iso('ABC');p.P=foot(p.B,p.A,p.C);p.Q=foot(p.C,p.A,p.B);return {pts:p,segs:'AQ QB BC CP PA BP CQ'};},
+  tri:['QBC','PCB'],rhs:true,conds:[A('QBC','PCB','底角',{pre:'△ABC は二等辺三角形より，底角が等しいので，'}),A('BQC','CPB','直角',{r:true}),S('BC','BC','共通')],cond:'RHS-a',
+  goal:{lines:['対応する辺は等しいので，CQ＝[[BP|@S]]といえる。'],draw:{S:['CQ','BP']},hint:'△QBC≡△PCB がいえたので、対応する辺 CQ と BP は等しくなります。'}});
+
+/* =================== 第7章 角をたす =================== */
+const ADD=(x,y,ex,w,l1,l2)=>A(x,y,'角をたす',{extraA:ex,w,lines:[l1,l2,`よって，∠${x}＝[[∠${y}|@A]]……{n}`]});
+const SUB=(x,y,ex,w,l1,l2)=>A(x,y,'角をひく',{extraA:ex,w,lines:[l1,l2,`よって，∠${x}＝[[∠${y}|@A]]……{n}`]});
+const G_S=(a,b,hint)=>({lines:[`対応する辺は等しいので，${a}＝[[${b}|@S]]といえる。`],draw:{S:[a,b]},hint:hint||`合同がいえたので、対応する辺 ${a} と ${b} は等しくなります（ピンクの辺）。`});
+const W60='[[60|30|90|120]]';
+mk({id:'add-e3',kind:'ex',lab:'例題3',stem:'△ABC と △ECD は正三角形である。右の図のように点B，C，Dが一直線上にあるとき，AとD，BとEを結ぶと AD＝BE となることを証明しなさい。',
+  fig:()=>({pts:{B:[50,190],C:[150,190],D:[250,190],A:[100,190-86.6],E:[200,190-86.6]},segs:'AB BC CA CD DE EC AD BE'}),
+  tri:['ACD','BCE'],conds:[S('AC','BC','正三角形',{g:false}),S('CD','CE','正三角形',{g:false}),
+    ADD('ACD','BCE',['ACE'],'60°',`∠ACD＝∠ACE＋${W60}°（足した角は∠ECD）`,`∠BCE＝∠ACE＋${W60}°（足した角は∠BCA）`)],cond:'SAS',goal:G_S('AD','BE')});
+mk({id:'add-p5a',kind:'pr',lab:'練習5(1)',stem:'△ABC と △ECD は正三角形である。図のように点B，C，Dが一直線上にあるとき，BE＝AD であることを証明せよ。',
+  fig:()=>({pts:{B:[50,40],C:[150,40],D:[250,40],A:[100,40+86.6],E:[200,40+86.6]},segs:'AB BC CA CD DE EC AD BE'}),
+  tri:['ACD','BCE'],conds:[S('AC','BC','正三角形',{g:false}),S('CE','CD','正三角形',{g:false}),
+    ADD('ACD','BCE',['ACE'],'60°',`∠ACD＝${W60}°＋∠ACE`,`∠BCE＝${W60}°＋∠ACE`)],cond:'SAS',goal:G_S('BE','AD')});
+mk({id:'add-p5b',kind:'pr',lab:'練習5(2)',stem:'線分QS上に点Rをとり，QR，RSをそれぞれ一辺として正三角形PQR，正三角形TRSをかく。このとき，PS＝QT になることを証明せよ。',
+  fig:()=>({pts:{Q:[50,185],R:[150,185],S:[250,185],P:[100,98.4],T:[200,98.4]},segs:'PQ QR RS ST TR RP PS QT'}),
+  tri:['QRT','PRS'],conds:[S('QR','PR','正三角形',{g:false}),S('TR','SR','正三角形',{g:false}),
+    ADD('QRT','PRS',['PRT'],'60°',`∠QRT＝${W60}°＋∠PRT`,`∠PRS＝${W60}°＋∠PRT`)],cond:'SAS',goal:G_S('PS','QT')});
+mk({id:'add-p5c',kind:'pr',lab:'練習5(3)',stem:'図で，△PQR と △RST は正三角形である。PとS，QとTをそれぞれ結ぶと，PS＝QT であることを証明せよ。',
+  fig:()=>{const R=[150,185];return {pts:{R,P:polar(R,100,150),Q:polar(R,100,90),S:polar(R,100,60),T:polar(R,100,0)},segs:'PQ QR RP RS ST TR PS QT'};},
+  tri:['QRT','PRS'],conds:[S('QR','PR','正三角形',{g:false}),S('RT','RS','正三角形',{g:false}),
+    ADD('QRT','PRS',['QRS'],'60°',`∠QRT＝∠QRS＋${W60}°`,`∠PRS＝${W60}°＋∠QRS`)],cond:'SAS',goal:G_S('PS','QT')});
+mk({id:'add-p5d',kind:'pr',lab:'練習5(4)',stem:'△ABC の辺ABを一辺とする正三角形PBAと，辺ACを一辺とする正三角形QACを，図のように外側にかき入れると，PC＝BQ となる。このことを証明せよ。',
+  fig:()=>{const A0=[150,95],B=[100,175],C=[200,175];return {pts:{A:A0,B,C,P:eqApex(A0,B,C,true),Q:eqApex(A0,C,B,true)},segs:'AB BC CA AP PB AQ QC PC BQ'};},
+  tri:['APC','ABQ'],conds:[S('AP','AB','正三角形',{g:false}),S('AC','AQ','正三角形',{g:false}),
+    ADD('PAC','BAQ',['BAC'],'60°',`∠PAC＝${W60}°＋∠BAC`,`∠BAQ＝∠BAC＋${W60}°`)],cond:'SAS',goal:G_S('PC','BQ')});
+mk({id:'add-t1',kind:'ts',lab:'テスト(1)',stem:'正方形ABCDと正方形CEFGが図の位置にある。このとき BG＝DE となることを証明しなさい。',
+  fig:()=>{const C=[130,140],G=polar(C,70,20),E=polar(C,70,-70);return {pts:{A:[40,50],B:[40,140],C,D:[130,50],G,E,F:[G[0]+E[0]-C[0],G[1]+E[1]-C[1]]},segs:'AB BC CD DA CE EF FG GC BG DE'};},
+  tri:['BCG','DCE'],conds:[S('BC','DC','正方形',{g:false}),S('GC','EC','正方形',{g:false}),
+    ADD('BCG','DCE',['DCG'],'90°',`∠BCG＝∠BCD＋∠DCG＝[[90|60|45|180]]°＋∠DCG`,`∠DCE＝∠GCE＋∠DCG＝[[90|60|45|180]]°＋∠DCG`)],cond:'SAS',goal:G_S('BG','DE')});
+mk({id:'add-t2',kind:'ts',lab:'テスト(2)',stem:'図のように，∠BCA＝∠DCE＝90° である2つの直角二等辺三角形ABCとDCEが，点Cで接している（BC＝AC，CD＝CE）。このとき，BD＝AE であることを証明しなさい。',
+  fig:()=>{const C=[150,115];return {pts:{C,A:polar(C,90,135),B:polar(C,90,225),D:polar(C,70,70),E:polar(C,70,-20)},segs:'CA CB CD CE AB DE BD AE'};},
+  tri:['BCD','ACE'],conds:[S('BC','AC'),S('CD','CE'),
+    ADD('BCD','ACE',['ACD'],'90°',`∠BCD＝∠BCA＋∠ACD＝[[90|60|45|180]]°＋∠ACD`,`∠ACE＝∠ACD＋∠DCE＝∠ACD＋[[90|60|45|180]]°`)],cond:'SAS',goal:G_S('BD','AE')});
+
+/* =================== 第8章 角をひく =================== */
+mk({id:'sub-e4',kind:'ex',lab:'例題4',stem:'正三角形ABCと正三角形CDEが図のようにあるとき，BE＝AD となることを証明せよ。',
+  fig:()=>{const C=[150,190];return {pts:{C,B:polar(C,110,150),E:polar(C,90,120),A:polar(C,110,90),D:polar(C,90,60)},segs:'AB BC CA CD DE EC BE AD'};},
+  tri:['BCE','ACD'],conds:[S('BC','AC','正三角形',{g:false}),S('CE','CD','正三角形',{g:false}),
+    SUB('BCE','ACD',['ACE'],'60°',`∠BCE＝${W60}°−[[∠ACE|@A]]`,`∠ACD＝${W60}°−[[∠ACE|@A]]`)],cond:'SAS',goal:G_S('BE','AD')});
+mk({id:'sub-p6a',kind:'pr',lab:'練習6(1)',stem:'正三角形ABCと正三角形ADEが，図のような位置にある。BD＝CE となることを証明せよ。',
+  fig:()=>{const A0=[150,25];return {pts:{A:A0,B:polar(A0,170,240),D:polar(A0,130,270),C:polar(A0,170,300),E:polar(A0,130,330)},segs:'AB BC CA AD DE EA BD CE'};},
+  tri:['ABD','ACE'],conds:[S('AB','AC','正三角形',{g:false}),S('AD','AE','正三角形',{g:false}),
+    SUB('BAD','CAE',['DAC'],'60°',`∠BAD＝${W60}°−[[∠DAC|@A]]`,`∠CAE＝${W60}°−[[∠DAC|@A]]`)],cond:'SAS',goal:G_S('BD','CE')});
+mk({id:'sub-p6b',kind:'pr',lab:'練習6(2)',stem:'正方形ABCDと正方形CEFGが図の位置にあるとき，BG＝DE となることを証明しなさい。',
+  fig:()=>{const C=[120,170],G=polar(C,70,120),E=polar(C,70,30);return {pts:{A:[30,80],B:[30,170],C,D:[120,80],E,G,F:[G[0]+E[0]-C[0],G[1]+E[1]-C[1]]},segs:'AB BC CD DA CE EF FG GC BG DE'};},
+  tri:['BCG','DCE'],conds:[S('BC','DC','正方形',{g:false}),S('GC','EC','正方形',{g:false}),
+    SUB('BCG','DCE',['DCG'],'90°',`∠BCG＝∠BCD−∠DCG＝[[90|60|45|180]]°−∠DCG`,`∠DCE＝∠GCE−∠DCG＝[[90|60|45|180]]°−∠DCG`)],cond:'SAS',goal:G_S('BG','DE')});
+mk({id:'sub-p6c',kind:'pr',lab:'練習6(3)',stem:'△ABC は AB＝AC，∠BAC＝a° の二等辺三角形である。この三角形の内部に点Pをとり，点Aを中心として点Pを a° 回転した点をQとする。このとき，△AQB≡△APC を証明せよ。',
+  fig:()=>{const A0=[170,25];return {pts:{A:A0,B:polar(A0,170,245),C:polar(A0,170,295),P:polar(A0,90,275),Q:polar(A0,90,225)},segs:'AB BC CA AP AQ QB PC'};},
+  tri:['AQB','APC'],conds:[S('AB','AC'),S('AQ','AP','回転',{t:'点Pを、点Aを中心に回転した点がQなので、{eq}です（{c}の辺）。',ht:'回転しても長さは変わらない',g:false}),
+    SUB('QAB','PAC',['BAP'],'a°',`∠QAB＝[[a|60|90|180]]°−∠BAP`,`∠PAC＝[[a|60|90|180]]°−∠BAP`)],cond:'SAS'});
+
+/* =================== 第9章 平行四辺形と正三角形 =================== */
+mk({id:'pg-e6',kind:'ex',lab:'例題',stem:'平行四辺形ABCDの辺AB，辺BCをそれぞれ一辺とする正三角形APBと正三角形BQCをつくる。このとき PD＝DQ であることを証明しなさい。',
+  fig:()=>{const A0=[60,40],B=[90,150],C=[260,150],D=[230,40];return {pts:{A:A0,B,C,D,P:eqApex(A0,B,C,true),Q:eqApex(B,C,A0,true)},segs:'AB BC CD DA AP PB BQ QC PD DQ'};},
+  tri:['APD','CDQ'],conds:[
+    S('AD','CQ','平行四辺形',{g:false,lines:['四角形ABCDは平行四辺形なので，AD＝[[BC|@S]]，また BC＝CQ より','AD＝[[CQ|@S]]……{n}'],ht:'AD＝BC＝CQ とつなぐ',t:'平行四辺形の向かい合う辺は等しいので AD＝BC。正三角形BQCの辺なので BC＝CQ。つないで {eq}（{c}の辺）。'}),
+    S('AP','DC','平行四辺形',{g:false,lines:['AP＝AB（正三角形），AB＝[[DC|@S]]（平行四辺形）より','AP＝[[DC|@S]]……{n}'],ht:'AP＝AB＝DC とつなぐ',t:'正三角形APBの辺なので AP＝AB。平行四辺形の向かい合う辺は等しいので AB＝DC。つないで {eq}（{c}の辺）。'}),
+    A('PAD','DCQ','角をたす',{extraA:['BAD','DCB'],ht:'60°をたして、平行四辺形の対角を使う',
+      t:'∠PAD は ∠BAD に 60° をたした角、∠DCQ は ∠DCB に 60° をたした角です。平行四辺形の<b>対角は等しい</b>（∠BAD＝∠DCB）ので、{eq}（{c}の角）。',
+      lines:['∠PAD＝∠PAB＋[[∠BAD|@A]]＝[[60|30|90|120]]°＋∠BAD','∠DCQ＝∠DCB＋∠BCQ＝∠DCB＋[[60|30|90|120]]°','ここで，∠BAD＝∠DCB（平行四辺形の[[対角|対辺|隣り合う角|外角]]は等しい）より，','∠PAD＝[[∠DCQ|@A]]……{n}']})],
+  cond:'SAS',goal:G_S('PD','DQ')});
+mk({id:'pg-p7',kind:'pr',lab:'練習',stem:'平行四辺形ABCDの内側に，BC，CDをそれぞれ一辺とする正三角形EBC，FCDをつくるとき，AE＝AF となることを証明しなさい。',
+  fig:()=>{const B=[40,190],C=[180,190],D=[210,60],A0=[B[0]+D[0]-C[0],B[1]+D[1]-C[1]];return {pts:{A:A0,B,C,D,E:eqApex(B,C,A0,false),F:eqApex(C,D,A0,false)},segs:'AB BC CD DA BE EC CF FD AE AF'};},
+  tri:['ABE','FDA'],conds:[
+    S('AB','FD','平行四辺形',{g:false,lines:['四角形ABCDは平行四辺形なので，AB＝[[CD|@S]]，△FCDは正三角形なので CD＝FD より','AB＝[[FD|@S]]……{n}'],ht:'AB＝CD＝FD とつなぐ',t:'平行四辺形なので AB＝CD。正三角形FCDの辺なので CD＝FD。つないで {eq}（{c}の辺）。'}),
+    S('BE','AD','平行四辺形',{g:false,lines:['△EBCは正三角形なので BE＝BC，平行四辺形なので BC＝[[AD|@S]]より','BE＝[[AD|@S]]……{n}'],ht:'BE＝BC＝AD とつなぐ',t:'正三角形EBCの辺なので BE＝BC。平行四辺形なので BC＝AD。つないで {eq}（{c}の辺）。'}),
+    A('ABE','FDA','角をひく',{extraA:['ABC','CDA'],ht:'60°をひいて、平行四辺形の対角を使う',
+      t:'∠ABE は ∠ABC から 60° をひいた角、∠FDA は ∠CDA から 60° をひいた角です。平行四辺形の<b>対角は等しい</b>（∠ABC＝∠CDA）ので、{eq}（{c}の角）。',
+      lines:['∠ABE＝∠ABC−∠EBC＝∠ABC−[[60|30|90|120]]°','∠FDA＝∠CDA−∠FDC＝∠CDA−[[60|30|90|120]]°','平行四辺形の対角は等しいので，∠ABC＝[[∠CDA|@A]]','よって，∠ABE＝[[∠FDA|@A]]……{n}']})],
+  cond:'SAS',goal:G_S('AE','FA')});
+
+/* =================== 章の構成 =================== */
+const TS_POOL=['sss-t1','sss-t2','sas-t2','sas-t3','asa-t4','asa-t5','asa-t6','ap-t7','ap-t8','iso-t1','iso-t2','iso-t3','rt-t1','rt-t2','add-t1','add-t2'];
+
+'use strict';
+/* =========================================================
+   画面：章ナビ・導入・クイズ・総合テスト
+   ========================================================= */
+const el=(h)=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstElementChild;};
+
+/* ---------- 小さな図（合同条件の説明用） ---------- */
+function miniPair(kind){
+  const base=[[18,78],[98,78],[62,16]];
+  const cen=base.reduce((s,p)=>[s[0]+p[0]/3,s[1]+p[1]/3],[0,0]);
+  const t2=base.map(p=>[2*cen[0]-p[0]+110,2*cen[1]-p[1]]);   // 180°回転して右へ
+  const marks={SSS:{s:[1,2,3],a:[0,0,0]},SAS:{s:[1,0,2],a:[1,0,0]},ASA:{s:[1,0,0],a:[1,2,0]}}[kind];
+  let s=`<svg viewBox="0 0 240 112" class="fig" style="max-height:120px">`;
+  [base,t2].forEach(T=>{
+    const names=['a','b','c'],f={p:{a:T[0],b:T[1],c:T[2]}};
+    s+=`<polygon points="${T.map(P2).join(' ')}" fill="#e7f5ff" stroke="#2b2f36" stroke-width="2.4" stroke-linejoin="round"/>`;
+    [[0,1],[1,2],[2,0]].forEach(([i,j],k)=>{if(marks.s[k])s+=ticks(f,names[i]+names[j],marks.s[k],CCOL[marks.s[k]-1]);});
+    [[0,'cab'],[1,'abc'],[2,'bca']].forEach(([i,an])=>{if(marks.a[i])s+=arcs(f,an,16,marks.a[i],CCOL[marks.a[i]-1],.2,false);});
+  });
+  return s+'</svg>';
+}
+
+/* ---------- 辺・角の数値入り三角形 ---------- */
+function givenTri(def){
+  const names=Object.keys(def.v),pts={};
+  names.forEach(n=>{let [x,y]=def.v[n];if(def.flip)x=-x;const r=(def.rot||0)*D2R;
+    pts[n]=[x*Math.cos(r)-y*Math.sin(r),-(x*Math.sin(r)+y*Math.cos(r))];});
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;names.forEach(n=>{x0=Math.min(x0,pts[n][0]);x1=Math.max(x1,pts[n][0]);y0=Math.min(y0,pts[n][1]);y1=Math.max(y1,pts[n][1]);});
+  const W=190,H=150,pad=34,k=Math.min((W-2*pad)/Math.max(x1-x0,1),(H-2*pad)/Math.max(y1-y0,1));
+  const p={};names.forEach(n=>{p[n]=[(pts[n][0]-x0)*k+(W-(x1-x0)*k)/2,(pts[n][1]-y0)*k+(H-(y1-y0)*k)/2];});
+  const c=names.reduce((s,n)=>[s[0]+p[n][0]/names.length,s[1]+p[n][1]/names.length],[0,0]);
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="fig" role="img">`;
+  s+=`<polygon points="${names.map(n=>P2(p[n])).join(' ')}" fill="#f1f8ff" stroke="#2b2f36" stroke-width="2.4" stroke-linejoin="round"/>`;
+  const out=(q,d)=>{const u=unit(vec(c,q));return [q[0]+u[0]*d,q[1]+u[1]*d];};
+  Object.entries(def.sides||{}).forEach(([sd,t])=>{const m=mid(p[sd[0]],p[sd[1]]),o=out(m,17);
+    s+=`<text x="${o[0].toFixed(1)}" y="${o[1].toFixed(1)}" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#c92a2a" font-weight="700">${t}</text>`;});
+  Object.entries(def.angs||{}).forEach(([v,t])=>{const q=p[v],u=unit(vec(q,c)),o=[q[0]+u[0]*24,q[1]+u[1]*24];
+    s+=`<text x="${o[0].toFixed(1)}" y="${o[1].toFixed(1)}" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#1c7ed6" font-weight="700">${t}</text>`;});
+  if(def.right){const v=def.right,others=names.filter(n=>n!==v);const q=p[v],u1=unit(vec(q,p[others[0]])),u2=unit(vec(q,p[others[1]])),z=10;
+    s+=`<polygon points="${P2(q)} ${P2([q[0]+u1[0]*z,q[1]+u1[1]*z])} ${P2([q[0]+u1[0]*z+u2[0]*z,q[1]+u1[1]*z+u2[1]*z])} ${P2([q[0]+u2[0]*z,q[1]+u2[1]*z])}" fill="none" stroke="#2b2f36" stroke-width="1.8"/>`;}
+  if(!def.hideV)names.forEach(n=>{const o=out(p[n],12);s+=`<text x="${o[0].toFixed(1)}" y="${o[1].toFixed(1)}" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">${n}</text>`;});
+  return s+'</svg>';
+}
+const T60=Math.PI/180;
+const TRI6=[
+  {n:'ABC',def:()=>{const a=45,b=6*Math.sin(95*T60)/Math.sin(a*T60);return {v:{B:[0,0],C:[6,0],A:[b*Math.cos(40*T60),b*Math.sin(40*T60)]},sides:{BC:'6cm'},angs:{B:'40°',C:'95°'},rot:0};}},
+  {n:'DEF',def:()=>({v:{E:[0,0],F:[10,0],D:[7*Math.cos(70*T60),7*Math.sin(70*T60)]},sides:{DE:'7cm',EF:'10cm'},angs:{E:'70°'},rot:12})},
+  {n:'GHI',def:()=>({v:{H:[0,0],I:[9,0],G:[(64+81-225)/18,Math.sqrt(64-((64+81-225)/18)**2)]},sides:{GH:'8cm',HI:'9cm',GI:'15cm'},rot:0})},
+  {n:'JKL',def:()=>({v:{J:[0,0],L:[10,0],K:[7*Math.cos(70*T60),7*Math.sin(70*T60)]},sides:{JK:'7cm',JL:'10cm'},angs:{J:'70°'},flip:true,rot:200})},
+  {n:'MNO',def:()=>({v:{N:[0,0],M:[15,0],O:[(64+225-81)/30,Math.sqrt(64-((64+225-81)/30)**2)]},sides:{MN:'15cm',NO:'8cm',OM:'9cm'},rot:180})},
+  {n:'PQR',def:()=>{const b=6*Math.sin(40*T60)/Math.sin(45*T60);return {v:{Q:[0,0],R:[6,0],P:[b*Math.cos(95*T60),b*Math.sin(95*T60)]},sides:{QR:'6cm'},angs:{Q:'95°',R:'40°'},rot:90};}}
+];
+
+/* ---------- クイズの共通部品 ---------- */
+function wireQuiz(sec,key){
+  const res=sec.querySelector('.result');
+  const sels=()=>[...sec.querySelectorAll('select.bl')];
+  sec.querySelector('[data-check]').addEventListener('click',()=>{
+    let ng=0,em=0;sels().forEach(s=>{s.classList.remove('ok','ng','shown');
+      if(!s.value){em++;s.classList.add('ng');return;}
+      if(nk(s.value)===nk(s.dataset.ans))s.classList.add('ok');else{ng++;s.classList.add('ng');}});
+    if(!ng&&!em){res.className='result ok';res.textContent='🎉 全部正解！';LS.set('goudou:'+key,'ok');document.dispatchEvent(new CustomEvent('goudou-progress'));}
+    else{res.className='result ng';res.textContent=`まちがい ${ng} か所・未入力 ${em} か所があります。`;}
+  });
+  sec.querySelector('[data-show]').addEventListener('click',()=>{sels().forEach(s=>{s.value=s.dataset.ans;s.classList.remove('ok','ng');s.classList.add('shown');});res.className='result';res.textContent='答えを表示しました。';});
+  sec.querySelector('[data-reset]').addEventListener('click',()=>{sels().forEach(s=>{s.value='';s.classList.remove('ok','ng','shown');});res.textContent='';});
+}
+const quizActs='<div class="acts"><button data-check>答え合わせ</button><button class="sub" data-show>答えを見る</button><button class="gray" data-reset>やり直し</button><span class="result"></span></div>';
+const QP={id:'quiz',p:{}};
+function blankIn(id,s){return markup({id,f:null,sideNames:[],angNames:[],rhs:false},s,'q');}
+
+function triQuiz(){
+  const sec=el(`<section class="card quiz"><header><span class="tag pr">練習</span><b>合同な三角形をえらぼう</b></header>
+  <p>下の6つの三角形の中から、合同な2つの三角形を3組見つけましょう。<br>対応する頂点を同じ順に書くのがルールです（例：△ABC≡△○○○）。</p>
+  <div class="trigrid">${TRI6.map(t=>`<div>${givenTri(t.def())}</div>`).join('')}</div>
+  <div class="row">△ABC ≡ ${blankIn('tq1','[[△PRQ|@T]]')}　合同条件：${blankIn('tq1c','[[1組の辺とその両端の角がそれぞれ等しい|@C]]')}</div>
+  <div class="row">△DEF ≡ ${blankIn('tq2','[[△KJL|@T]]')}　合同条件：${blankIn('tq2c','[[2組の辺とその間の角がそれぞれ等しい|@C]]')}</div>
+  <div class="row">△GHI ≡ ${blankIn('tq3','[[△NOM|@T]]')}　合同条件：${blankIn('tq3c','[[3組の辺がそれぞれ等しい|@C]]')}</div>
+  <p class="legend"><span><i style="background:#c92a2a"></i>赤：辺の長さ</span><span><i style="background:#1c7ed6"></i>青：角の大きさ</span></p>${quizActs}</section>`);
+  wireQuiz(sec,'quiz-tri');return sec;
+}
+function rightQuiz(){
+  const sec=el(`<section class="card quiz"><header><span class="tag pr">練習</span><b>合同な直角三角形をえらぼう</b></header>
+  <p>どれも斜辺は 15cm です。合同な直角三角形を3組見つけ、合同条件を答えましょう。<br><b>ヒント：</b>直角三角形の鋭角は2つあって、合わせて 90° です。わからない角は「90°−○°」で計算します。</p>
+  <div class="trigrid">${[
+    ['A',{v:{R:[0,0],V:[130*Math.cos(30*T60),0],W:[0,130*Math.sin(30*T60)]},sides:{VW:'15cm'},angs:{V:'30°'},right:'R',hideV:true,rot:0}],
+    ['B',{v:{R:[0,0],V:[34.7,0],W:[0,125.3]},sides:{VW:'15cm',RV:'4cm'},right:'R',hideV:true,rot:90}],
+    ['C',{v:{R:[0,0],V:[130*Math.cos(20*T60),0],W:[0,130*Math.sin(20*T60)]},sides:{VW:'15cm'},angs:{V:'20°'},right:'R',hideV:true,rot:20}],
+    ['D',{v:{R:[0,0],V:[34.7,0],W:[0,125.3]},sides:{VW:'15cm',RV:'4cm'},right:'R',hideV:true,flip:true,rot:200}],
+    ['E',{v:{R:[0,0],V:[130*Math.cos(70*T60),0],W:[0,130*Math.sin(70*T60)]},sides:{VW:'15cm'},angs:{V:'70°'},right:'R',hideV:true,flip:true,rot:100}],
+    ['F',{v:{R:[0,0],V:[130*Math.cos(60*T60),0],W:[0,130*Math.sin(60*T60)]},sides:{VW:'15cm'},angs:{V:'60°'},right:'R',hideV:true,rot:300}]
+  ].map(([n,d])=>`<div><b>${n}</b>${givenTri(d)}</div>`).join('')}</div>
+  <div class="row">A と ${blankIn('rq1','[[F|B|C|D|E]]')}：${blankIn('rq1c','[[直角三角形の斜辺と1つの鋭角がそれぞれ等しい|直角三角形の斜辺と他の一辺がそれぞれ等しい]]')}</div>
+  <div class="row">B と ${blankIn('rq2','[[D|A|C|E|F]]')}：${blankIn('rq2c','[[直角三角形の斜辺と他の一辺がそれぞれ等しい|直角三角形の斜辺と1つの鋭角がそれぞれ等しい]]')}</div>
+  <div class="row">C と ${blankIn('rq3','[[E|A|B|D|F]]')}：${blankIn('rq3c','[[直角三角形の斜辺と1つの鋭角がそれぞれ等しい|直角三角形の斜辺と他の一辺がそれぞれ等しい]]')}</div>${quizActs}</section>`);
+  wireQuiz(sec,'quiz-right');return sec;
+}
+function memoQuiz(key,title,rows){
+  const sec=el(`<section class="card quiz"><header><span class="tag pr">暗記</span><b>${title}</b></header>${rows.map((r,i)=>`<div class="row">${blankIn(key+i,r)}</div>`).join('')}${quizActs}</section>`);
+  wireQuiz(sec,key);return sec;
+}
+
+/* ---------- 章の説明文 ---------- */
+const POINT=(t,h)=>`<div class="point"><b class="t">${t}</b>${h}</div>`;
+const HOWTO=`<div class="point"><b class="t">💡 ヒントの使い方</b>「ヒント1・2・3」を順に押すと、図に<b class="c0">赤</b>→<b class="c1">青</b>→<b class="c2">緑</b>の順で色がつきます。この色は、証明の①②③の行に対応しています（黄色くひかる行が、いま見ている行です）。<br>自分で考えてから、行きづまったときにヒントを押しましょう。</div>`;
+const INTRO={
+c0:`<div class="card lead"><h2 class="ch">合同条件と、証明の進め方</h2>
+<p>形も大きさも同じで、ぴったり重なる2つの図形は<b>合同</b>です。2つの三角形が合同であることは、<b>3つの条件のどれか1つ</b>が成り立てば言えます。</p>
+<table class="cond"><tr><th>合同条件</th><th>図</th></tr>
+<tr><td><b>3組の辺</b>がそれぞれ等しい<br><small>（SSS）</small></td><td class="mini">${miniPair('SSS')}</td></tr>
+<tr><td><b>2組の辺とその間の角</b>がそれぞれ等しい<br><small>（SAS）</small></td><td class="mini">${miniPair('SAS')}</td></tr>
+<tr><td><b>1組の辺とその両端の角</b>がそれぞれ等しい<br><small>（ASA）</small></td><td class="mini">${miniPair('ASA')}</td></tr></table>
+<h3 class="sec">証明の進め方（4ステップ）</h3>
+<p>証明が書けない人の多くは、「何から手をつけるか」がわからないだけです。次の順に進めましょう。</p>
+<ol class="steps">
+<li><b>2つの三角形を決める。</b>結論の「△○○≡△○○」から、どの三角形を使うかがわかります。</li>
+<li><b>等しいところを3つさがす。</b>まず<b>問題文（仮定）</b>に書いてある等しいところ。足りなければ<b>図から</b>見つけます。<br><small>図から見つけるもの：<b>共通な辺・共通な角</b>、<b>対頂角</b>、<b>平行線の錯角</b>、<b>二等辺三角形の底角</b>など</small></li>
+<li><b>合同条件を書く。</b>「①・②・③より，○○がそれぞれ等しいので，」</li>
+<li><b>結論を書く。</b>「△○○≡△○○ といえる。」（合同の順番は、対応する頂点の順に！）</li></ol>
+${POINT('ここがコツ','等しいところは「<b>辺</b>か<b>角</b>」。3つ見つけたら、その並びで合同条件が決まります。<br>辺・辺・辺 → 3組の辺／辺・角・辺（角が辺の間） → 2組の辺とその間の角／角・辺・角（辺が角の間） → 1組の辺とその両端の角')}
+${HOWTO}</div>`,
+c1:`<div class="card lead"><h2 class="ch">3組の辺がそれぞれ等しい（SSS）</h2>
+<p>3組の辺が等しいことを示します。2組は問題文に書いてあり、<b>残りの1組は図から自分で見つけます</b>。ここでよく使うのが<b>共通な辺</b>です。</p>
+${POINT('共通な辺とは','2つの三角形が<b>どちらもふくんでいる辺</b>のことです。同じ辺なので、長さは当然等しくなります。証明では「○○は共通」と書きます。')}${HOWTO}</div>`,
+c2:`<div class="card lead"><h2 class="ch">2組の辺とその間の角がそれぞれ等しい（SAS）</h2>
+<p>2組の辺が等しいとき、<b>その2辺にはさまれた角</b>が等しければ合同です。「間の角」であることが大切です。</p>
+${POINT('間の角を見つけるコツ','等しい2辺が出ている<b>頂点</b>に目をつけます。その頂点の角が「間の角」です。多くの場合、次のどちらかです。<br>① <b>対頂角</b>（2直線が交わってできる、向かい合った角）<br>② <b>共通な角</b>（2つの三角形がどちらもふくんでいる角）')}${HOWTO}</div>`,
+c3:`<div class="card lead"><h2 class="ch">1組の辺とその両端の角がそれぞれ等しい（ASA）</h2>
+<p>1組の辺が等しく、<b>その辺の両はしの角</b>がそれぞれ等しければ合同です。</p>
+${POINT('等しい角は、こんなところに','<b>共通な辺</b>の両はしの角が等しい／<b>平行線の錯角</b>が等しい（Z の形）／<b>対頂角</b>が等しい')}
+${POINT('錯角とは','平行な2本の線に、1本の線が交わるとき、<b>Z の形</b>（または逆Z）になる位置の角が<b>錯角</b>です。ℓ∥m ならば、錯角は必ず等しくなります。')}${HOWTO}</div>`,
+c4:`<div class="card lead"><h2 class="ch">合同から言えること（応用）</h2>
+<p>合同を証明できたら、<b>対応する辺や角は等しい</b>といえます。この性質を使うと、辺の長さが等しいことや、<b>平行</b>であることまで証明できます。</p>
+${POINT('証明の流れ','① 合同を証明する　→　② 対応する辺（角）は等しい　→　③（角のとき）<b>錯角が等しいから平行</b>')}
+<p>ヒントは「合同のための3つ」に加えて、<b class="c3">ピンク</b>で「ゴール」を示す<b>最後のヒント</b>があります。</p>${HOWTO}</div>`,
+c5:`<div class="card lead"><h2 class="ch">二等辺三角形の証明</h2>
+<p><b>【定義】</b>2つの辺が等しい三角形を<b>二等辺三角形</b>といいます。<br><b>【定理】</b>定義から証明されたことがらを定理といいます。</p>
+${POINT('二等辺三角形の定理（暗記）','<b>二等辺三角形の2つの底角は等しい。</b><br>逆に、<b>2つの角が等しい三角形は二等辺三角形</b>です。')}
+<p>この定理があるので、二等辺三角形が出てきたら<b>底角が等しい</b>を条件として使えます（「図から見つける条件」のひとつです）。</p></div>`,
+c6:`<div class="card lead"><h2 class="ch">直角三角形の合同</h2>
+<p>直角三角形の、直角に対する辺を<b>斜辺</b>といいます。直角三角形には、ふつうの3つの合同条件のほかに、次の<b>2つの合同条件</b>があります。</p>
+${POINT('直角三角形の合同条件','① <b>斜辺と他の一辺</b>がそれぞれ等しい<br>② <b>斜辺と1つの鋭角</b>がそれぞれ等しい<br><small>（どちらも、直角が等しいことは、すでにわかっているので省けます。証明には「∠○＝∠○＝90°」を書きます）</small>')}
+<p>証明では、まず<b>直角（90°）</b>を条件のひとつとして書き、<b>斜辺</b>と、もう1つの条件をそろえます。</p>${HOWTO}</div>`,
+c7:`<div class="card lead"><h2 class="ch">角をたす証明</h2>
+<p>2つの正三角形（正方形）が頂点を共有しているとき、<b>同じ角に同じ大きさをたして</b>、等しい角をつくります。</p>
+${POINT('型を覚えよう','<b>正三角形の角は 60°</b>、正方形の角は 90° です。<br>∠ACD＝∠ACE＋60°、∠BCE＝∠ACE＋60° → <b>よって∠ACD＝∠BCE</b>。<br>辺の等しさ（正三角形の辺はすべて等しい）と合わせて、<b>2組の辺とその間の角</b>で合同にします。')}${HOWTO}</div>`,
+c8:`<div class="card lead"><h2 class="ch">角をひく証明</h2>
+<p>こんどは、<b>同じ角を共有している</b>ために、「60°（90°）から、同じ角をひく」形になります。</p>
+${POINT('型を覚えよう','∠BCE＝60°−∠ACE、∠ACD＝60°−∠ACE → <b>よって∠BCE＝∠ACD</b>。<br>「たす」とやり方は同じ。図で<b>うすい灰色の角</b>が、たす（ひく）角です。')}${HOWTO}</div>`,
+c9:`<div class="card lead"><h2 class="ch">平行四辺形と正三角形</h2>
+<p>平行四辺形の性質（<b>向かい合う辺は等しい・向かい合う角は等しい</b>）と、正三角形の性質（<b>辺が等しい・角が60°</b>）を組み合わせます。</p>
+${POINT('考え方','辺の等しさは「A＝B，B＝C だから A＝C」と<b>つないで</b>示します。角は「60°をたす（ひく）」に、<b>平行四辺形の対角が等しい</b>を合わせます。')}${HOWTO}</div>`
+};
+
+/* ---------- 章の構成 ---------- */
+const H=(t)=>({t:'h',text:t});
+const PI=(id)=>({t:'p',id});
+const CHAPTERS=[
+ {id:'c0',nav:'0 合同条件',items:[{t:'html',html:INTRO.c0},{t:'quiz',fn:triQuiz}]},
+ {id:'c1',nav:'1 3組の辺',items:[{t:'html',html:INTRO.c1},H('例題'),PI('sss-e1'),H('練習'),PI('sss-p1'),PI('sss-p2'),PI('sss-p3'),H('テスト（ヒントなし）'),PI('sss-t1'),PI('sss-t2')]},
+ {id:'c2',nav:'2 2辺と間の角',items:[{t:'html',html:INTRO.c2},H('① 対頂角を使う'),PI('sas-e2'),PI('sas-p2a'),PI('sas-p2b'),PI('sas-t2'),H('② 共通な角を使う'),PI('sas-e3'),PI('sas-p3a'),PI('sas-p3b'),PI('sas-t3')]},
+ {id:'c3',nav:'3 1辺と両端の角',items:[{t:'html',html:INTRO.c3},H('① 共通な辺'),PI('asa-e4'),PI('asa-p4a'),PI('asa-p4b'),PI('asa-t4'),H('② 平行線の錯角'),PI('asa-e5'),PI('asa-p5a'),PI('asa-p5b'),PI('asa-t5'),H('③ 対頂角'),PI('asa-e6'),PI('asa-p6a'),PI('asa-p6b'),PI('asa-t6')]},
+ {id:'c4',nav:'4 合同の応用',items:[{t:'html',html:INTRO.c4},H('① 対応する辺は等しい'),PI('ap-e7'),PI('ap-p7a'),PI('ap-p7b'),PI('ap-t7'),H('② 平行であることの証明'),PI('ap-e8'),PI('ap-p8a'),PI('ap-t8')]},
+ {id:'c5',nav:'5 二等辺三角形',items:[{t:'html',html:INTRO.c5},
+   {t:'quiz',fn:()=>memoQuiz('memo-iso','暗記：二等辺三角形',['二等辺三角形とは、2つの[[辺|角|頂点|対角線]]が等しい三角形です。','二等辺三角形の2つの[[底角|頂角|外角|対頂角]]は等しい。','2つの[[角|辺|頂点|対角線]]が等しい三角形は、[[二等辺三角形|正三角形|直角三角形|合同な三角形]]である。'])},
+   H('定理の証明'),PI('iso-th1'),H('基本：二等辺三角形と合同'),PI('iso-e1'),PI('iso-p1a'),PI('iso-p1b'),PI('iso-p1c'),PI('iso-p1d'),PI('iso-t1'),
+   {t:'html',html:`<div class="card lead">${POINT('応用：二等辺三角形になることの証明','まず<b>合同</b>を証明 → 対応する角が等しい → <b>2つの角が等しいから二等辺三角形</b>。<br>①2つの三角形の合同　②対応する角が等しい　③2つの角が等しいので二等辺三角形、の3ステップです。')}</div>`},
+   PI('iso-e2'),PI('iso-p1e'),PI('iso-p1f'),PI('iso-p1g'),PI('iso-p1h'),PI('iso-p1i'),H('テスト（ヒントなし）'),PI('iso-t2'),PI('iso-t3')]},
+ {id:'c6',nav:'6 直角三角形',items:[{t:'html',html:INTRO.c6},
+   {t:'quiz',fn:()=>memoQuiz('memo-rt','暗記：直角三角形の合同条件',['① [[斜辺|底辺|高さ|対角線]]と他の[[一辺|頂点|対角線|高さ]]がそれぞれ等しい。','② [[斜辺|底辺|高さ|対角線]]と1つの[[鋭角|直角|頂角|外角]]がそれぞれ等しい。'])},
+   {t:'quiz',fn:rightQuiz},H('例題と練習'),PI('rt-e1'),PI('rt-p3'),PI('rt-e2'),PI('rt-p4a'),PI('rt-p4b'),PI('rt-p4c'),H('テスト（ヒントなし）'),PI('rt-t1'),PI('rt-t2')]},
+ {id:'c7',nav:'7 角をたす',items:[{t:'html',html:INTRO.c7},PI('add-e3'),PI('add-p5a'),PI('add-p5b'),PI('add-p5c'),PI('add-p5d'),H('テスト（ヒントなし）'),PI('add-t1'),PI('add-t2')]},
+ {id:'c8',nav:'8 角をひく',items:[{t:'html',html:INTRO.c8},PI('sub-e4'),PI('sub-p6a'),PI('sub-p6b'),PI('sub-p6c')]},
+ {id:'c9',nav:'9 平行四辺形',items:[{t:'html',html:INTRO.c9},PI('pg-e6'),PI('pg-p7')]},
+ {id:'c10',nav:'総合テスト',test:true,items:[]}
+];
+
+/* ---------- 画面表示 ---------- */
+const mainEl=()=>document.getElementById('main');
+let curChapter='c0',testTimer=null;
+function chProblems(ch){return ch.items.filter(i=>i.t==='p').map(i=>i.id);}
+function allDone(ch){return chProblems(ch).filter(id=>LS.get('goudou:'+id)==='ok').length;}
+function renderNav(){
+  const nav=document.getElementById('nav');nav.innerHTML='';
+  CHAPTERS.forEach(ch=>{const b=document.createElement('button');
+    const n=ch.test?0:chProblems(ch).length,d=ch.test?0:allDone(ch);
+    b.innerHTML=esc(ch.nav)+(n?`<span class="cnt">${d}/${n}</span>`:'');
+    if(ch.id===curChapter)b.classList.add('on');
+    b.addEventListener('click',()=>show(ch.id));nav.appendChild(b);});
+}
+function show(id,noScroll){
+  if(testTimer){clearInterval(testTimer);testTimer=null;}
+  curChapter=id;const ch=CHAPTERS.find(c=>c.id===id)||CHAPTERS[0];
+  const m=mainEl();m.innerHTML='';
+  if(ch.test)renderTest(m);
+  else ch.items.forEach(it=>{
+    if(it.t==='html')m.appendChild(el(it.html));
+    else if(it.t==='h')m.appendChild(el(`<h3 class="sec">${esc(it.text)}</h3>`));
+    else if(it.t==='quiz')m.appendChild(it.fn());
+    else if(it.t==='p')m.appendChild(problemCard(PB[it.id]));
+  });
+  renderNav();
+  try{history.replaceState(null,'','#'+id);}catch(e){}
+  if(!noScroll)window.scrollTo({top:0});
+  const nav=document.getElementById('nav'),on=nav.querySelector('.on');if(on)nav.scrollLeft=on.offsetLeft-20;
+}
+
+/* ---------- 総合テスト ---------- */
+function renderTest(m){
+  m.appendChild(el(`<div class="card lead"><h2 class="ch">総合確認テスト</h2>
+  <p>各章の「テスト」から <b>10問</b> を出題します。制限時間は <b>30分</b>。ヒントは使えません。<br>自分の力で、<b>2つの三角形 → 等しいところ3つ → 合同条件 → 結論</b>の順に証明を組み立てましょう。</p>
+  <button class="btn" id="tstart">テストを始める</button></div>`));
+  document.getElementById('tstart').addEventListener('click',()=>startTest(m));
+}
+function startTest(m){
+  m.innerHTML='';
+  const ids=TS_POOL.map(x=>x).sort(()=>Math.random()-.5).slice(0,10);
+  const bar=el(`<div class="testbar"><span>残り時間</span><span class="tm" id="tm">30:00</span><button class="btn" id="tgrade">まとめて採点する</button></div>`);
+  m.appendChild(bar);m.classList.add('testmode');
+  const cards=ids.map((id,i)=>{const c=problemCard(PB[id],{noHint:true,noReveal:true});
+    const b=c.querySelector('header b');b.textContent=`第${i+1}問`;c.querySelector('.tag').textContent='問題';m.appendChild(c);return c;});
+  let left=30*60;const tm=document.getElementById('tm');
+  const fmt=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+  const finish=()=>{
+    if(testTimer){clearInterval(testTimer);testTimer=null;}
+    let ok=0;
+    cards.forEach(c=>{const ss=c._sels();const good=ss.every(s=>s.value&&nk(s.value)===nk(s.dataset.ans));if(good)ok++;
+      ss.forEach(s=>{s.classList.remove('ok','ng');if(!s.value||nk(s.value)!==nk(s.dataset.ans))s.classList.add('ng');else s.classList.add('ok');});
+      c.querySelector('[data-show]').hidden=false;
+      const r=c.querySelector('.result');r.className='result '+(good?'ok':'ng');r.textContent=good?'🎉 正解':'まちがいがあります。「答えを見る」で確認しましょう。';});
+    bar.insertAdjacentElement('afterend',el(`<div class="score">結果：${ok} / ${cards.length} 問 正解　${ok===cards.length?'🎉 満点です！':ok>=7?'よくできました！まちがえた問題を見直しましょう。':'ヒントありの練習にもどって、もう一度ちょうせんしましょう。'}</div>`));
+    document.getElementById('tgrade').disabled=true;tm.textContent=tm.textContent;window.scrollTo({top:0,behavior:'smooth'});
+  };
+  document.getElementById('tgrade').addEventListener('click',finish);
+  testTimer=setInterval(()=>{left--;tm.textContent=fmt(Math.max(left,0));if(left<=0){finish();}},1000);
+}
+
+/* ---------- 起動 ---------- */
+document.addEventListener('goudou-progress',()=>renderNav());
+window.addEventListener('DOMContentLoaded',()=>{
+  const h=(location.hash||'').replace('#','');
+  show(CHAPTERS.some(c=>c.id===h)?h:'c0',true);
+});
+
+</script>
+</body>
+</html>
